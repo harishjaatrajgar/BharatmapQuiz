@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>भारत का मानचित्र · India Map Atlas</title>
+<meta name="claude:search" content="Interactive map of India for geography revision in Hindi and English. Shows all states and union territories with the full Survey of India outline, plus switchable layers: soil types, rivers, coal mines, iron ore, steel plants, ports, airports, dams, power plants, oil fields, software parks and freedom-movement centres. Like a school atlas or map-pointing practice sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3ecdc;--panel:#fbf7ec;--ink:#1f2a37;--mute:#6b6556;--line:#d9ceb4;--sea:#cfe2e6;--acc:#c0392b;--bd:#4a4538;--hi:#f1c27d;
+--s0:#e9d9a8;--s1:#cfe0b4;--s2:#f0c9b0;--s3:#bcd7da;--s4:#e2c3d4;--chip:#1f2a37;--chipt:#ffe27a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--panel:#1a2029;--ink:#ece6d6;--mute:#9a9484;--line:#2c3441;--sea:#13232a;--acc:#ff7a5c;--bd:#0b0e12;--hi:#c58a2c;
+--s0:#5b5434;--s1:#43553a;--s2:#664a3a;--s3:#36585c;--s4:#5b3f55;--chip:#ece6d6;--chipt:#1f2a37}}
+:root[data-theme="dark"]{--bg:#12161c;--panel:#1a2029;--ink:#ece6d6;--mute:#9a9484;--line:#2c3441;--sea:#13232a;--acc:#ff7a5c;--bd:#0b0e12;--hi:#c58a2c;--s0:#5b5434;--s1:#43553a;--s2:#664a3a;--s3:#36585c;--s4:#5b3f55;--chip:#ece6d6;--chipt:#1f2a37}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Mukta',system-ui,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
+header{padding:14px 16px 6px;max-width:980px;margin:0 auto}
+h1{font-family:'Tiro Devanagari Hindi','Mukta',serif;font-weight:400;font-size:clamp(26px,6vw,40px);margin:0;line-height:1.15}
+h1 small{display:block;font:600 11px/1 'Mukta',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.sub{margin:6px 0 0;color:var(--mute);font-size:14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:980px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px 'Mukta',sans-serif;padding:7px 13px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:10px 12px 28px}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 4px 8px;min-height:44px}
+.bar b{font-family:'Tiro Devanagari Hindi','Mukta',serif;font-weight:400;font-size:20px}
+.bar span{color:var(--mute);font-size:13px;text-align:right}
+.stage{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
+svg{display:block;width:100%;height:auto;aspect-ratio:3010/3150;max-height:82vh;margin:0 auto;cursor:grab}
+svg:active{cursor:grabbing}
+.f{stroke:none}.o{fill:none;stroke:var(--bd);stroke-width:2.2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.c0 .f{fill:var(--s0)}.c1 .f{fill:var(--s1)}.c2 .f{fill:var(--s2)}.c3 .f{fill:var(--s3)}.c4 .f{fill:var(--s4)}
+.st{transition:opacity .2s}.st:hover .f,.st.sel .f{fill:var(--hi)!important}
+.dim .st{opacity:.55}
+.sl{font:600 10px 'Mukta',sans-serif;fill:var(--ink);opacity:.72;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:2.4px;stroke-opacity:.7}
+.dot{fill:var(--acc);stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.ld{stroke:var(--acc);stroke-width:1.2px;vector-effect:non-scaling-stroke;fill:none}
+.tag rect{fill:var(--chip)}.tag text{fill:var(--chipt);font:700 11.5px 'Mukta',sans-serif}
+.riv{fill:none;stroke:#2f7fd1;stroke-width:2.2px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.rl{font:italic 600 10px 'Mukta',sans-serif;fill:#1d5fa8;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-opacity:.85;text-anchor:middle}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .riv{stroke:#6db3ff}:root:not([data-theme="light"]) .rl{fill:#9fcdfb}}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 20px/1 'Mukta',sans-serif;cursor:pointer}
+.legend{position:absolute;left:10px;bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;display:none;gap:3px;flex-direction:column}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:1px solid var(--bd)}
+.list{margin:12px 2px 0;display:flex;flex-wrap:wrap;gap:6px}
+.list span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:13px}
+.note{margin:12px 4px 0;color:var(--mute);font-size:12.5px;line-height:1.5}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 0;max-width:980px;margin:0 auto;scrollbar-width:none}
+.tb{flex:none;border:0;background:none;color:var(--mute);font:700 15px 'Mukta',sans-serif;padding:6px 12px;border-bottom:3px solid transparent;cursor:pointer}
+.tb[aria-pressed="true"]{color:var(--ink);border-color:var(--acc)}
+.card{margin:12px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:none}
+.card h3{margin:0 0 8px;font:400 22px 'Tiro Devanagari Hindi','Mukta',serif}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14.5px}.card dt{color:var(--mute)}.card dd{margin:0;font-weight:600}
+#quiz{display:none}.qc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:4px}
+.qh{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:8px}
+.qq{font:600 19px/1.45 'Mukta',sans-serif;margin:0 0 12px;white-space:pre-line}
+.op{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px 'Mukta',sans-serif;cursor:pointer}
+.op.ok{background:#2e8b57;color:#fff;border-color:#2e8b57}.op.no{background:#c0392b;color:#fff;border-color:#c0392b}
+.nx{margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:700 15px 'Mukta',sans-serif;cursor:pointer}
+.fb{min-height:22px;margin:6px 0 0;font-weight:600}
+.ft{margin-top:8px;background:#14110a;border-top:2px solid #b8892b;padding:18px 0 calc(14px + env(safe-area-inset-bottom,0px));overflow:hidden;text-align:center}
+.gold{font-family:'Cinzel Decorative','Tiro Devanagari Hindi',serif;font-weight:700;font-size:clamp(20px,5.2vw,32px);letter-spacing:.04em;background:linear-gradient(100deg,#8a5a12 0%,#f6dc86 28%,#c99a2e 48%,#fff1b0 62%,#b07d1c 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding:0 14px;line-height:1.35}
+.gold small{display:block;font-size:.5em;letter-spacing:.3em;opacity:.9;margin-bottom:2px}
+.tk{margin-top:14px;white-space:nowrap;border-top:1px solid #3a2f14;border-bottom:1px solid #3a2f14;padding:8px 0}
+.tk div{display:inline-block;padding-left:100%;animation:run 38s linear infinite;font:400 17px 'Tiro Devanagari Hindi','Mukta',serif;color:#e8c766}
+.tk span{margin:0 22px}
+@keyframes run{to{transform:translateX(-100%)}}@keyframes shine{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.gold,.tk div{animation:none}.tk{white-space:normal}.tk div{padding:0}}
+
+.langbar{display:flex;justify-content:flex-end;gap:6px;padding:8px 12px;background:#14110a;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.lb{border:1px solid #b8892b;background:transparent;color:#e8c766;font:700 13px 'Mukta',sans-serif;padding:5px 14px;border-radius:99px;cursor:pointer}
+.lb[aria-pressed="true"]{background:#e8c766;color:#14110a}
+.qt{text-align:center;font:400 clamp(15px,3.8vw,19px)/1.5 'Tiro Devanagari Hindi','Mukta',serif;color:var(--acc);padding:2px 10px 8px;min-height:30px;transition:opacity .5s}
+nav{position:static}
+.wrap{display:grid;gap:12px}
+@media (min-width:880px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);align-items:start}#side{position:sticky;top:12px;margin-top:0}main{max-width:1180px}header,.tabs{max-width:1180px}}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.ctl label{font-size:13px;color:var(--mute)}
+select{font:600 15px 'Mukta',sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:62vw}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:19px;cursor:pointer}
+.ib.on{background:var(--acc);animation:pl 1s infinite}@keyframes pl{50%{opacity:.55}}
+#hear{font-size:13px;color:var(--mute)}
+.st.ok .f{fill:#2e8b57!important}.st.no .f{fill:#c0392b!important}.st.rev .f{fill:#e0a526!important}
+.rh{fill:none;stroke:transparent;stroke-width:9px;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}.riv{pointer-events:none}
+.riv.ok{stroke:#2e8b57;stroke-width:5px}.riv.no{stroke:#c0392b;stroke-width:4px}.riv.rev{stroke:#e0a526;stroke-width:5px}
+.dot.okd{fill:#2e8b57}.dot.revd{fill:#e0a526}.dot.nod{fill:#c0392b}.dot{cursor:pointer}
+#side{display:block;margin-top:0}.qc{display:block}.card dd{word-break:break-word}
+
+.pg{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:2px 0 10px}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6b93b,#2e8b57);transition:width .35s}
+#mt{display:none;gap:4px}#mt button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 13px 'Mukta',sans-serif;padding:7px 11px;border-radius:99px;cursor:pointer}#mt button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.pk{fill:#e11d48;stroke:#fff;stroke-width:2px;vector-effect:non-scaling-stroke;cursor:pointer}.pk:hover{fill:#ff6b81}
+.dot.tgt{fill:#e11d48;animation:tg 1s ease-in-out infinite}@keyframes tg{50%{opacity:.45}}
+.hp{fill:transparent;pointer-events:all;cursor:pointer}.ring{fill:none;stroke:#e0a526;stroke-width:3px;vector-effect:non-scaling-stroke;animation:tg 1s infinite;pointer-events:none}
+.pop{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:60;pointer-events:none;font:700 26px 'Mukta',sans-serif;color:#fff;background:linear-gradient(#f6b93b,#e58e26);padding:10px 22px;border-radius:99px;box-shadow:0 8px 28px rgba(0,0,0,.35);animation:pup 1.1s ease-out forwards;white-space:nowrap}
+@keyframes pup{0%{opacity:0;transform:translate(-50%,24px) scale(.6)}18%{opacity:1;transform:translate(-50%,0) scale(1.12)}100%{opacity:0;transform:translate(-50%,-80px) scale(1)}}
+.cf{position:fixed;top:-40px;z-index:70;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+#modal{position:fixed;inset:0;z-index:65;background:rgba(10,8,4,.62);display:none;align-items:center;justify-content:center;padding:20px}
+.mc{background:var(--panel);color:var(--ink);border:2px solid #d6a834;border-radius:20px;padding:24px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:mpop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes mpop{from{transform:scale(.6);opacity:0}}
+.mj{font-size:76px;line-height:1;animation:bounce 1s ease-in-out infinite}@keyframes bounce{50%{transform:translateY(-10px) scale(1.08)}}
+.mc h2{margin:6px 0 2px;font:400 26px 'Tiro Devanagari Hindi','Mukta',serif}.msc{font:700 40px 'Mukta',sans-serif;color:var(--acc)}.mc p{color:var(--mute);margin:8px 0 14px;font-size:14.5px;line-height:1.5}
+.mb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.nx.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1f2a37;color:#fff;padding:10px 16px;border-radius:12px;max-width:90vw;z-index:80;display:none;font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){.mj,.dot.tgt,.ring{animation:none}}
+</style>
+</head>
+<body>
+<div class="langbar"><button class="lb" data-l="hi">हिंदी</button><button class="lb" data-l="en">English</button></div>
+<header><div class="qt" id="qt" aria-live="off"></div><h1><small>Bharat · India Atlas</small><span id="h1t"></span></h1><p class="sub" id="sbt"></p></header>
+<nav><div class="tabs" id="sec"></div><div class="tabs" id="cls"></div><div class="tabs" id="subt"></div></nav>
+<main>
+<div class="ctl" id="layerbox"><label id="lyl" for="layer"></label><select id="layer"></select><button class="ib" id="mic" aria-label="Mic">🎤</button><button class="ib" id="spk" aria-label="Speak">🔊</button><button class="ib" id="rs" aria-label="Restart" title="Restart">↻</button><button class="ib" id="mu" aria-label="Sound on/off">🔔</button><span id="mt"><button data-m="id"></button><button data-m="tap"></button></span><span id="hear"></span></div>
+<div class="wrap"><div class="left">
+<div class="qc" id="qcard"><div class="qh"><span id="qs"></span><span id="qn"></span></div><div class="pg"><i id="pgb"></i></div><p class="qq" id="qq"></p><div id="qo"></div><p class="fb" id="fb"></p><button class="nx" id="nx"></button></div>
+<div class="bar"><b id="ttl"></b><span id="info"></span></div>
+<div class="stage" id="stg"><svg id="svg" viewBox="6300 100 3010 3150" role="img" aria-label="India map"><g id="map" transform="scale(.94 1)"></g><g id="rv"></g><g id="pt"></g></svg>
+<div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset" style="font-size:15px">⟲</button></div><div class="legend" id="lg"></div></div>
+<p class="note" id="note"></p></div>
+<aside class="card" id="side"></aside></div>
+</main>
+<div id="modal" role="dialog" aria-modal="true"><div class="mc"><div class="mj" id="mj">🏆</div><h2 id="mt1"></h2><div class="msc" id="ms"></div><p id="mm"></p><div class="mb"><button class="nx" id="again"></button><button class="nx alt" id="other"></button></div></div></div><div id="toast" role="status"></div>
+<footer class="ft"><div class="gold"><small>✦ MADE BY ✦</small>HARISH JAAT</div><div class="tk" aria-hidden="true"><div><span>✦ पढ़ो, खोजो, आगे बढ़ो</span><span>✦ ज्ञान ही सबसे बड़ी शक्ति है</span><span>✦ मेहनत का कोई विकल्प नहीं</span><span>✦ हर नक्शा एक नई कहानी कहता है</span><span>✦ सपने वही, जो सोने न दें</span><span>✦ भारत माता की जय</span><span>✦ Made with ♥ in India</span><span>✦ पढ़ो, खोजो, आगे बढ़ो</span><span>✦ ज्ञान ही सबसे बड़ी शक्ति है</span><span>✦ मेहनत का कोई विकल्प नहीं</span></div></div></footer>
+<script>
+
+
+const ST={"AP":["Andhra Pradesh","आंध्र प्रदेश",2,"M8470 1884l-50 71l-25 23l-40 27l-25 25l-30 18l-62 55l-6 29l-32 26l-25 12l-35 2l-23 18l-2 25l-65 -1l-20 11l-18 40l-8 30l10 90l11 37l-6 22l-8 5l-21 31l-110 30l-90 0l-70 -90l-80 -120l60 -100l130 -80l120 -90l210 -60l100 -20l100 -80l80 15z"],"LA":["Ladakh","लद्दाख",0,"M7780 250l8 7l16 -6l-4 22l13 21l17 44l36 9l32 22l0 9l-25 14l6 34l-1 19l4 9l17 13l47 8l-9 14l3 8l-7 4l8 2l21 24l-18 20l-12 -6l-3 6l-18 6l-3 10l-14 2l-17 -11l-2 -15l-4 -3l-8 6l-22 2l-13 8l2 -11l8 -7l-2 -11l-35 16l-15 -26l-14 -14l-35 14l-23 -6l-40 -27l-25 -30l-24 -7l-1 -16l-7 -14l-15 -11l-14 2l-14 -11l-8 -13l-8 -1l-21 -16l-2 -19l43 6l24 -18l13 2l29 -10l10 3l11 -2l9 -7l2 -10l16 0l9 -7l3 -12zM7441 324l-66 -29l-30 -45l-50 -50l-30 -55l25 -35l140 -15l60 -15l50 20l70 5l85 30l60 65l28 55l-33 45l-100 40l-70 10l-80 20l-40 -20zM7783 255l137 -30l70 20l35 45l5 60l-10 50l-25 50l-35 50l-22 42l-78 -92l-30 -50l-30 -80l0 -50z"],"AR":["Arunachal Pradesh","अरुणाचल प्रदेश",2,"M9629 901l8 -5l9 5l14 28l-10 2l-20 27l7 4l19 -7l16 1l25 11l11 -5l24 16l-3 12l7 11l-3 10l-11 -1l-36 30l2 16l22 26l3 5l-2 5l-24 -9l-2 -8l-14 -11l-12 1l-8 6l-37 3l-13 7l-9 14l-14 5l-8 10l-21 9l-10 12l-14 4l-5 -19l3 -11l-4 -9l23 -10l11 -13l11 4l26 -5l11 -9l-3 -8l-9 5l0 -16l-9 -7l-2 -9l18 -27l-24 0l-31 12l-11 -3l-77 30l-18 1l-11 -6l-3 4l3 8l-39 33l-2 10l-14 9l-23 6l-8 -4l-36 4l-32 -12l-37 13l-25 2l-9 -18l10 -19l-7 -16l-29 -1l-13 -9l-3 -7l7 -16l-8 -7l27 4l3 8l9 1l29 -15l6 8l9 -7l4 4l14 -3l17 -14l-10 -7l4 -7l29 -15l24 -6l-2 -9l13 -17l13 -7l48 -1l6 -16l26 -9l10 -9l-8 -8l2 -5l22 -7l9 -10l10 4l8 11l21 2l38 11l12 -3l3 -14l4 -4l16 3l2 -12l40 -3l10 13l13 -2l-5 9l-15 6l3 17z"],"SK":["Sikkim","सिक्किम",0,"M8889 1068l-11 8l-5 9l-21 -3l-15 10l-28 -7l-9 -10l2 -24l14 -28l0 -8l-6 -8l28 -5l21 -13l21 10l5 17l-11 31l3 12z"],"WB":["West Bengal","पश्चिम बंगाल",1,"M8873 1085l10 5l2 15l6 -3l2 6l9 1l8 9l24 -3l25 7l2 7l25 -1l3 19l-6 20l-9 12l-8 2l-5 -3l0 6l-4 0l3 4l-3 3l4 2l-8 11l-4 -4l-17 -1l-19 -12l-6 -16l3 -4l-15 -11l-6 7l12 7l1 7l-14 -5l-6 5l-7 -6l-9 3l5 -7l-5 -9l-25 -13l-2 -7l-7 15l14 2l4 10l-7 -1l-9 8l-1 6l-17 8l-9 23l6 14l13 -2l27 29l14 4l10 -4l7 17l14 4l-6 12l-48 -2l-1 14l-11 18l-8 -1l-4 -7l-9 3l3 8l-9 9l-3 10l9 15l37 18l15 3l3 -5l8 5l1 8l-7 6l-1 7l6 4l-2 11l-13 7l-4 22l18 17l5 -2l-7 24l26 5l-11 12l-1 10l10 13l-3 11l5 16l-3 3l4 2l4 24l7 14l-4 6l2 15l-5 4l-10 -7l11 12l7 22l-9 3l-10 -5l-4 -12l0 13l-5 2l0 -7l-2 12l-8 -1l-2 -26l7 -18l-5 -5l5 -6l-7 5l4 4l-4 9l-6 0l3 -26l-9 36l-1 8l7 2l-6 19l-3 -2l-3 6l-2 -4l4 -24l-3 -15l-4 33l-7 2l0 -10l-6 -2l2 7l-4 4l-5 -19l5 23l-6 2l-7 -12l3 -12l-6 -17l7 -12l-2 -9l-19 -7l-10 -18l6 18l16 6l3 9l-12 7l-6 17l-11 10l-17 9l-22 5l-6 -16l-17 -5l-6 -14l-7 -2l-9 7l-4 -16l-29 -12l-1 -3l16 -8l-13 -17l4 -4l-2 -5l-13 -4l-2 -8l-19 -10l1 -16l10 -5l-33 -2l-18 -16l-11 1l-6 -10l6 -16l-7 -5l18 -4l4 -10l9 3l0 9l14 4l14 -17l39 -11l2 -11l6 -7l29 10l-3 -6l9 2l5 -8l-4 -11l7 -2l3 6l12 -2l3 -11l7 2l3 -7l7 -1l-4 -7l11 -7l7 -17l-5 -9l10 1l5 -4l-9 -17l4 0l3 -15l-11 -22l7 -13l-10 -11l22 -13l11 4l-3 -19l-13 -9l-12 -15l18 -22l33 -21l-5 -5l3 -4l-8 -6l0 -5l-11 1l8 -22l-7 -20l-13 -14l2 -12l1 -3l10 11l26 5l16 -9z"],"AS":["Assam","असम",0,"M8986 1128l27 -3l5 -8l17 -7l24 12l13 1l34 -3l24 3l12 -10l10 7l18 0l13 -6l5 6l1 -8l15 3l4 -7l25 -2l37 -13l32 12l36 -4l10 4l21 -6l14 -9l2 -10l39 -33l-3 -8l3 -4l11 6l18 -1l77 -30l11 3l31 -12l25 0l-19 27l2 9l9 7l0 16l9 -5l3 8l-11 9l-26 5l-13 -3l-9 12l-40 21l-10 -2l-15 16l-28 11l-14 19l-8 -6l-10 19l-16 18l-2 23l-4 6l-17 6l2 -12l-11 2l2 7l-37 31l10 13l2 10l-20 28l2 7l-8 15l-8 2l-2 22l-6 17l-20 4l-8 -11l-14 24l-14 11l-5 -2l-1 -9l-20 -2l4 -14l-3 -10l-8 -4l8 -24l-1 -9l3 -3l13 6l10 -2l0 -7l-10 -7l18 -15l25 -8l-2 -12l-21 -14l10 -12l-9 2l-21 -17l-21 7l4 -23l-3 -6l8 -10l-34 4l-11 -5l-14 16l-4 -1l1 -9l-5 0l-12 13l6 1l-17 5l-14 11l-2 -14l-17 3l-6 -10l-33 1l-3 -4l-8 6l2 -7l-15 -4l-26 6l-16 15l-4 8l6 15l-10 3l-2 8l-7 3l2 -19l-5 -18l5 -17l-7 -5l-4 -12l-6 -1l17 -17l6 -20z"],"UT":["Uttarakhand","उत्तराखंड",3,"M8022 743l38 11l40 25l-8 3l-5 -2l-15 19l-15 6l-9 14l-11 5l2 16l-18 18l7 11l-2 11l-4 -1l0 8l-9 2l-3 13l-7 6l4 11l-8 8l-10 -9l-6 1l-2 -7l-37 3l-7 -12l-7 0l-24 -18l-15 4l-4 -11l-16 -7l15 -6l6 -7l-28 -12l-42 -41l-7 2l5 18l-5 8l-4 2l-14 -7l-14 6l-8 -32l20 -25l-38 -18l24 -11l-7 -8l3 -4l-6 -15l8 -11l-4 -8l5 -1l0 -5l13 -13l11 0l27 -12l19 7l29 1l8 9l9 0l3 -4l-10 -12l3 1l15 -19l17 13l16 31l18 8l25 -2l23 18l11 -1l6 7l-6 5l3 6l-2 5z"],"NL":["Nagaland","नागालैंड",1,"M9525 1135l-5 -2l-7 5l-9 14l1 23l4 5l0 10l6 5l-15 13l1 18l-23 24l-13 5l-10 -4l2 -20l-24 18l-13 1l-17 -5l-26 2l4 8l-20 24l-16 -9l-1 -12l-10 -13l37 -31l-2 -7l11 -2l-2 12l17 -6l4 -6l2 -23l16 -18l10 -19l8 6l14 -19l28 -11l15 -16l10 2l16 -10l5 8l-3 11z"],"MN":["Manipur","मणिपुर",2,"M9465 1255l-10 25l14 6l2 11l-13 30l-6 3l-22 37l-18 49l-12 -8l-20 -2l-9 -7l-25 5l-11 -13l-10 7l-2 -5l-12 3l-13 -6l7 -23l-4 -8l9 -17l2 -22l8 -2l8 -15l-2 -7l19 -26l16 9l20 -24l-4 -8l26 -2l17 5l13 -1l24 -18l-3 18z"],"MZ":["Mizoram","मिज़ोरम",1,"M9330 1396l13 39l-6 52l-10 12l-12 -4l3 17l-10 11l9 51l-5 3l2 4l-12 -1l-5 21l-6 -3l-3 6l-4 -9l-16 -10l-3 13l-7 4l-8 -72l-7 -17l-7 -6l-1 -42l-10 -26l8 -38l-3 -25l12 0l1 9l6 2l13 -11l14 -24l8 11l18 -3l3 7l-7 23l13 6l12 -3l2 5z"],"TR":["Tripura","त्रिपुरा",2,"M9226 1430l-4 -1l-3 6l-4 -8l-13 9l-10 -8l2 22l-12 10l-8 13l6 18l-21 15l-20 -32l-3 4l1 16l-6 -4l-2 -26l-15 -25l4 -6l-5 -5l8 -5l1 -14l5 -8l7 -1l2 -10l22 0l5 -12l7 8l3 -9l8 1l5 7l4 -19l7 2l-2 -6l14 0l6 -16l8 4l3 10l-4 14l11 7l-1 33l-5 3z"],"ML":["Meghalaya","मेघालय",1,"M9238 1300l-35 -18l-30 1l-9 5l-40 -8l-42 6l-46 -1l-45 -15l-9 2l-2 -13l9 -6l1 -8l10 -3l-6 -15l4 -8l16 -15l26 -6l15 4l-2 7l8 -6l3 4l33 -1l6 10l17 -3l2 14l14 -11l17 -5l-6 -1l12 -13l5 0l-1 9l4 1l14 -16l11 5l34 -5l-8 11l3 6l-4 23l21 -7l21 17l9 -2l-10 12l21 14l2 12l-25 8z"],"PB":["Punjab","पंजाब",0,"M7529 585l7 -11l-6 -7l14 -3l6 6l7 -7l30 -13l4 8l-30 17l0 5l5 1l-8 11l30 11l9 13l-5 3l26 49l10 1l8 -12l8 13l10 4l3 -2l5 5l0 20l22 19l-3 5l-11 3l8 9l7 -1l6 17l-2 15l-5 -6l-9 -1l-2 8l-19 10l10 5l-11 12l-8 -2l-4 -9l-4 7l-16 -1l4 4l-7 14l5 8l-19 11l-15 1l-9 -8l-10 6l-25 -4l-15 18l0 5l-5 2l-8 -13l7 -6l-5 -8l-4 4l-5 -4l0 -10l-10 6l-18 -12l-17 8l-76 -7l9 -20l-14 -17l22 -18l1 -8l9 -5l16 -23l8 0l26 -19l-12 -4l-3 -6l11 -28l-13 -25l6 -12l15 -12l8 1l5 -9l13 0l8 -7l13 1z"],"RJ":["Rajasthan","राजस्थान",2,"M7148 1014l39 -10l4 -18l24 -21l11 -30l9 -12l58 -28l30 -49l14 -39l37 -12l21 -15l2 6l-8 16l63 3l3 9l-9 10l14 0l-3 17l4 10l-7 5l7 11l22 -7l25 16l23 -6l3 7l5 -3l0 15l13 12l-3 6l10 29l18 21l19 9l12 17l-5 -2l-9 7l9 2l-6 10l2 3l-6 3l6 9l22 2l-5 -21l9 -4l8 3l-3 -15l15 4l3 4l-4 0l4 4l-3 2l11 9l10 -5l-1 -7l20 -14l9 9l0 27l-5 19l8 0l10 -6l-2 -7l23 0l6 26l10 15l16 7l6 13l-16 11l22 9l-30 12l-2 10l32 -15l30 6l9 -8l14 3l-7 5l2 5l-4 3l-6 -1l-2 12l-18 2l-18 15l-38 15l-13 12l-9 0l-21 14l-17 18l-10 0l-9 7l-7 12l7 27l22 13l15 2l26 -3l10 -10l8 3l2 27l-38 5l-15 8l3 12l-10 6l23 13l5 12l-14 8l-4 -7l-7 0l1 23l7 11l-3 5l-9 2l-10 -6l-1 -9l-15 10l-5 -6l-25 -1l-4 -7l-5 4l0 18l-14 9l1 8l-20 8l-6 -4l-4 13l-9 -3l-11 -17l4 -5l20 4l8 -10l-6 -7l5 -12l-7 -13l4 -7l7 2l3 -3l-6 -22l-6 -6l-30 8l-26 -3l0 -16l11 5l11 -5l-16 -2l7 -3l-3 -6l3 -6l-19 2l-3 14l-10 4l-18 -7l1 13l15 2l-2 10l-8 2l-10 -12l0 11l-7 15l14 8l-12 17l14 3l10 20l-7 18l3 19l-8 14l-22 11l-11 13l20 12l-40 13l-9 -12l-11 -1l-2 -9l-14 -10l-7 2l-9 -10l-17 0l-1 -16l-5 -4l-7 4l0 -10l-14 -9l1 -11l5 -4l-7 -16l-10 8l-15 -14l1 -13l11 -8l-12 -3l-1 -11l-10 2l-4 11l-5 2l-18 -3l-5 -7l-13 -5l-8 8l-5 -9l-16 -7l8 -5l-16 1l-12 -8l-12 5l-7 -2l-4 4l-6 -4l-21 -1l-33 5l-16 -5l-21 -47l-20 -24l0 -27l-6 -4l-11 3l-22 -2l-18 -23l-1 -15l8 -14l1 -31l-10 -6l-29 -1l-30 -17l4 -28l7 -14l27 -22l17 -19l8 -21l24 -20l12 -3l10 4l20 29l15 -1l32 -13z"],"GJ":["Gujarat","गुजरात",1,"M7100 1364l8 -5l-10 -5l-3 -12l11 -11l16 5l33 -5l21 1l6 4l4 -4l7 2l12 -5l12 8l16 -1l-8 5l16 7l5 9l8 -8l13 5l5 7l18 3l5 -2l4 -11l10 -2l1 11l12 3l-11 8l-1 13l15 14l10 -8l7 16l-5 4l-1 11l14 9l0 10l7 -4l5 4l1 16l17 0l9 10l7 -2l12 9l4 10l9 0l10 10l6 20l8 3l-9 21l-22 12l-11 0l7 9l15 3l-5 6l-14 1l1 11l7 14l-1 12l-32 11l3 16l-9 7l7 10l33 -6l14 0l1 4l-26 7l-12 17l-11 0l-11 13l-15 -4l32 23l4 19l-12 17l-9 5l-7 0l-18 -16l-9 7l10 11l-10 17l2 19l-12 -1l-7 8l-4 -7l-10 4l-1 -7l8 -7l-5 -6l-18 9l6 12l-24 6l7 -28l10 -4l-3 -8l5 -26l5 -3l-3 -6l-3 1l1 -6l-6 3l2 -6l-2 -3l5 -5l-6 1l-6 -5l8 -3l-4 -8l-11 6l1 -9l-4 6l-5 -1l11 -9l-8 -7l-3 2l-3 -9l6 -2l-9 -3l19 -6l-1 -3l-16 6l24 -22l31 -12l-20 8l-38 1l2 -18l16 -14l-19 8l-4 -7l8 -21l17 3l6 -7l11 1l-1 -6l-15 4l-19 -5l-10 6l-1 -3l-7 1l1 -12l-7 11l-9 -4l-9 2l4 3l5 -4l0 5l7 1l0 15l-14 10l-7 -3l3 3l-5 0l2 3l-7 1l13 1l1 9l-11 -6l4 6l-10 -2l0 6l17 1l13 16l-8 19l-12 12l0 11l-96 44l-17 6l-23 -1l-40 -21l-29 -22l-24 -32l-38 -31l-4 -10l-5 2l-14 -12l-26 -32l4 -12l9 -6l0 8l13 -1l-3 8l4 6l27 -7l4 -11l10 9l11 -12l6 6l18 -12l21 -2l20 -34l12 -8l0 -12l-3 -3l-7 6l-1 13l-9 0l-7 -6l-7 5l-3 -4l1 6l-31 7l-11 11l-13 -1l-39 -9l-33 -17l-22 -14l-5 -7l2 -4l-7 1l1 -6l5 -1l-9 -4l2 -5l-6 2l-6 -5l7 -6l-5 -4l1 5l-4 1l0 -13l8 0l-2 -4l35 -22l-19 5l-20 12l-10 12l-19 -2l14 -6l-7 -3l-1 -7l-4 1l10 -18l46 -3l3 -36l5 0l4 9l6 -8l8 6l9 -3l10 4l39 -3l21 12l25 -1l9 -13l41 -12l4 0l0 13l6 5l16 0l7 -2l-1 -5l8 -5z"],"HP":["Himachal Pradesh","हिमाचल प्रदेश",2,"M7838 547l7 11l1 19l28 27l-7 19l15 16l-12 10l6 6l-2 13l15 4l10 15l-12 1l-8 -9l-29 -1l-19 -7l-27 12l-10 0l-14 13l0 5l-5 1l4 8l-8 11l6 15l-3 4l7 8l-23 9l0 5l-15 -4l2 -3l-7 2l-17 -5l-8 -7l0 -16l-13 -7l-9 -12l-10 -3l-4 2l-14 -11l0 -20l-6 -6l-3 2l-10 -4l-8 -13l-8 12l-10 -1l-26 -49l5 -3l-9 -13l-30 -11l8 -11l-5 -1l0 -5l30 -17l-6 -10l7 -10l-1 -14l-10 -16l14 2l29 -16l5 -9l25 -8l9 4l12 0l34 24l26 8l37 -14l14 14l15 26l35 -16l2 11l-11 16l4 3z"],"JK":["Jammu and Kashmir","जम्मू और कश्मीर",1,"M7472 554l-9 -13l6 -24l-12 8l-22 -2l-4 -4l3 -6l-3 -12l-16 -5l-16 -17l1 -6l10 -6l6 -16l-2 -6l-16 -10l-1 -10l6 -8l18 -5l6 -8l-4 -5l-31 -2l-3 -8l11 -7l-1 -4l-5 -8l-11 -2l-6 -5l16 -19l-1 -8l37 -13l73 14l22 0l11 7l2 19l10 9l19 8l8 13l14 11l14 -2l15 11l7 14l1 16l24 7l25 30l-11 1l-9 -4l-14 3l-45 30l-14 -3l10 16l1 15l-9 12l-33 20l-6 -6l-14 3l-28 -14zM7448 525l-28 -15l-45 -10l-35 -30l-10 -40l-15 -35l5 -35l30 -40l25 -25l66 29l19 56l0 90l-5 40z"],"BR":["Bihar","बिहार",3,"M8765 1159l22 -5l14 9l8 -17l10 -1l1 5l8 7l-3 3l5 6l-33 20l-13 12l-5 11l25 23l3 19l-11 -4l-19 9l-3 4l10 11l-6 8l-26 -11l-10 13l-12 1l-4 12l-7 0l-7 7l-8 40l-12 -2l-3 8l-13 -6l-6 4l-11 -1l-10 8l-4 14l-17 -9l1 -12l-15 -2l-10 -18l-13 5l-6 -6l-10 -1l-10 12l1 9l-8 0l-5 6l-25 1l-19 15l-1 -5l-17 4l-11 -15l-14 12l-7 -1l-11 9l-17 -14l0 -9l-11 1l-1 4l-3 -3l-3 4l-11 -17l-10 10l-22 3l-18 -2l0 -22l-17 -13l1 -12l-4 -8l6 -16l51 -28l25 -22l7 1l1 7l6 2l4 -2l-1 -8l5 -2l16 6l9 -7l-24 -17l-13 0l-25 -27l2 -4l18 -3l0 -11l-17 -8l-9 1l0 -9l3 3l9 -4l5 -9l29 0l-14 -11l-2 -13l-8 1l-8 -4l-18 -40l-4 -1l3 -4l-5 -6l18 -1l9 -8l19 14l29 5l8 13l-2 17l18 2l20 16l14 0l3 9l10 2l32 -11l9 5l1 15l12 8l18 -8l19 7l8 -3l43 20l33 -17l7 18l11 -1l8 6l12 -8l17 5z"],"UP":["Uttar Pradesh","उत्तर प्रदेश",0,"M8267 1030l8 21l38 5l15 11l8 -6l3 -8l20 1l30 13l18 41l8 4l8 -1l2 13l14 11l-29 0l-5 9l-9 4l-3 -3l0 9l9 -1l17 8l0 11l-18 3l-2 4l27 28l11 -1l24 15l-9 9l-19 -5l0 9l-5 2l-6 -2l-1 -7l-7 -1l-25 22l-54 32l0 32l17 13l0 22l-12 4l5 14l-23 40l-28 3l-21 -15l-6 -11l6 -3l3 -12l-3 -22l9 -4l-11 -13l-11 3l-17 -3l-2 8l-10 1l1 -6l-5 -3l-1 -7l-5 3l0 -8l-9 3l-16 -6l-9 -6l-3 -10l-26 -5l-4 -12l-11 4l4 3l-5 3l-6 -6l-12 -1l-6 21l-8 5l-10 -6l-24 -1l10 -21l-2 -3l-6 6l-11 1l5 7l-8 1l-8 -8l-1 4l-9 -1l5 7l-3 3l-7 -4l0 5l-11 0l-3 -8l15 -10l-10 -10l-4 -12l-8 -1l-36 18l2 9l-31 -3l-7 7l-8 -3l-1 7l-3 0l-2 -8l10 -15l-13 6l0 -12l-5 6l2 14l-26 -1l3 -9l-5 -2l-13 10l9 -25l-5 -1l-2 -10l-5 12l-6 -10l-5 3l0 14l-8 -6l-7 0l-7 14l21 42l0 19l15 3l10 21l-16 20l-32 -19l-12 11l-4 -4l2 -7l-13 -11l5 -10l-10 -25l15 -13l5 -19l-12 -21l12 -15l38 -9l-2 -13l22 -33l-3 -4l2 -11l12 -9l-1 -10l-12 -27l-7 1l-15 -10l-15 4l-21 -10l-15 4l-3 -5l8 -5l-8 -3l-14 4l-1 4l-30 -6l-32 15l2 -10l30 -14l-22 -6l16 -12l-6 -13l-17 -8l-11 -21l-4 -19l25 -14l-6 -16l3 2l-1 -6l5 -3l-4 -3l4 -3l-7 -8l3 -7l-12 -7l-8 -11l4 -6l-3 -8l-10 -11l1 -9l-9 -21l2 -29l-8 -1l5 -6l-5 -2l2 -16l14 -32l34 -30l2 -10l7 -1l29 16l-20 25l8 32l14 -6l14 7l4 -2l5 -8l-5 -18l7 -2l42 41l28 12l-6 7l-15 6l16 7l4 11l15 -4l24 18l7 0l7 12l37 -3l2 7l6 -1l8 9l11 -9l25 19l8 0l8 7l0 -10l7 -2l35 24l26 8l13 23l10 -3l7 9l39 22l17 -6l37 23z"],"OR":["Odisha","ओडिशा",0,"M8748 1639l-37 10l-24 25l-3 18l13 27l-9 3l11 3l1 4l-6 1l10 0l-29 21l-3 12l9 -5l-12 13l6 -2l-25 13l-11 16l4 2l-22 -7l-6 -7l2 7l20 11l-91 30l-3 -4l15 -5l-1 -13l-13 -2l-22 16l-12 21l2 5l11 -7l-4 -3l6 -8l6 2l8 -5l-1 8l-9 1l4 2l25 -11l-40 21l-39 36l-10 -4l-2 7l-20 6l-1 8l-14 14l-42 0l-10 -19l-5 0l-1 7l-13 -20l-9 12l-6 -6l-1 10l-15 -2l9 14l-19 11l-7 -2l-10 12l-1 5l6 6l-5 15l-13 2l-2 -5l-8 -2l-3 9l-13 11l-6 -2l2 -8l-9 -9l-1 -9l-6 -1l-13 31l5 7l-3 10l-9 5l-20 -5l-46 24l-19 -1l1 -7l4 0l3 -8l7 -30l19 -9l22 -22l-5 -6l20 -14l4 2l3 -12l6 -6l-8 -30l2 -18l-14 -11l1 -25l-21 -13l-1 -7l12 -14l8 10l6 -5l14 9l8 15l6 -6l12 1l10 3l0 7l13 -7l-1 -16l-9 1l-19 -8l0 -38l-8 -9l0 -33l12 1l10 -9l10 -20l30 -3l18 6l14 -24l10 2l-5 -16l14 -30l9 -5l1 -7l-6 -5l6 -9l-2 -5l7 -10l34 -17l4 -6l-3 -10l10 4l11 14l13 4l11 -1l10 -9l28 -3l11 3l16 -8l3 17l-11 22l11 0l12 8l19 -13l27 8l11 -5l-1 11l5 3l14 -11l2 -24l-5 -16l11 -6l32 23l13 0l20 14l27 11l6 17l9 -7l7 2l6 14l17 5z"],"MH":["Maharashtra","महाराष्ट्र",0,"M7370 2228l-5 -2l-5 -14l-15 -18l4 -13l-4 8l-9 -26l2 -3l-7 -12l0 -4l7 4l-7 -8l6 -1l-6 -3l-2 -34l-4 -5l3 -5l-9 -23l6 3l-8 -11l1 -9l-5 -8l7 -3l-8 -4l0 -11l-11 -27l3 -6l-5 0l-6 -15l1 -7l12 10l1 -8l-16 -9l0 -16l10 5l-5 -8l-5 -1l-6 -21l8 -6l7 10l2 -8l-4 -6l-8 -2l16 -13l-7 2l-2 -16l-4 13l-6 2l-5 11l-2 -6l-3 1l5 -10l0 -12l-4 1l5 -9l-5 5l1 -11l18 2l8 7l-6 -8l-19 -3l-4 -5l-1 -10l13 -5l-8 0l-6 -5l2 6l-4 -2l-3 -18l4 1l0 -7l-5 3l-3 -10l6 -22l24 -6l5 9l14 1l3 -8l6 -2l3 -6l12 1l-2 -19l10 -17l-10 -11l7 -7l20 16l7 0l9 -5l11 -14l-3 -22l-32 -23l15 4l11 -13l11 0l12 -17l20 -3l6 -5l-1 -3l-14 0l-33 6l-7 -10l9 -7l-3 -16l25 -10l19 1l16 -9l8 7l2 22l10 7l40 9l13 14l17 5l57 -2l20 3l6 18l-3 4l6 6l12 2l34 -14l1 -14l14 -13l3 -12l31 -12l10 2l11 -7l14 0l8 6l2 16l-14 2l6 14l42 -1l46 -23l4 2l2 10l37 2l12 -2l3 -8l27 -6l4 -6l23 5l8 12l19 -5l9 6l16 -2l18 -9l21 16l0 9l8 -1l15 7l5 -2l-4 10l-17 10l-3 13l2 8l9 3l2 23l-8 8l12 -1l2 10l-1 18l-20 10l0 8l11 2l3 8l-3 13l-9 -1l-1 4l6 4l-8 6l7 2l6 -4l3 8l10 4l3 9l14 6l6 9l-9 5l2 7l-11 7l-14 -13l-17 14l-14 27l8 15l-8 6l0 6l-18 1l-17 -13l4 -11l-3 -11l-7 0l0 -3l8 -9l2 -26l-16 -16l-16 2l-6 6l-31 -8l-7 13l-27 -14l-15 -18l-25 -4l-5 2l-15 -9l7 17l-7 8l-3 16l-9 4l-4 18l-12 -1l-6 -5l-12 2l2 3l-5 14l-9 8l16 21l-7 3l-6 11l-7 1l-2 12l-13 6l-6 13l5 7l-11 3l-9 -7l-3 -10l-6 0l-3 13l-14 12l-19 4l-4 26l-12 0l2 7l-8 12l-16 -7l-21 17l1 14l6 9l-4 3l-13 -4l-27 6l-7 -9l-10 4l-16 -9l-6 8l7 15l1 26l-8 -4l-8 6l-21 0l-2 6l-7 3l-12 -8l-9 0l-11 9l1 10l-17 5l-5 6l3 4l-12 6l-3 -7l-9 -3l-8 11l-11 0l-1 5l4 -1l9 10l-5 2l1 10l16 6l-1 11l-9 4l5 8l-11 24l-10 2l-3 -4l-9 13l-11 3l-16 -17z"],"GA":["Goa","गोवा",2,"M7409 2311l-5 -3l-1 -8l-12 -8l5 -7l-7 -19l-11 -7l19 4l-17 -8l7 -9l-12 3l-1 -9l10 -6l-11 4l-3 -4l-1 -5l14 -7l13 16l21 -3l7 3l0 17l6 16l-6 4l5 6l-2 16l-4 9z"],"KA":["Karnataka","कर्नाटक",1,"M7485 2523l-3 -7l12 -4l-12 2l-13 -52l-2 -25l7 -2l-5 -6l-3 5l-5 -18l-11 -19l-7 -21l8 -1l-9 -5l-7 -21l8 3l-7 -9l-6 4l0 -6l4 -2l-6 0l-3 -11l-6 0l-10 -9l14 -5l-2 -4l-10 5l-2 -4l15 -7l5 -23l-5 -6l6 -4l-6 -16l0 -17l-15 -5l10 -10l3 4l11 -3l10 -26l-5 -5l9 -6l0 -11l-15 -4l-1 -10l5 -2l-9 -10l-4 1l1 -5l11 0l8 -11l9 3l3 7l12 -6l-3 -4l5 -6l17 -5l-1 -10l11 -9l9 0l12 8l7 -3l2 -6l21 0l8 -6l8 4l-1 -26l-7 -15l7 -9l15 10l10 -4l7 9l17 -5l24 2l3 -2l-6 -9l-1 -14l21 -17l16 7l8 -12l-2 -7l12 0l4 -26l18 -3l15 -13l3 -13l5 -1l4 11l9 7l14 -1l2 18l-4 2l7 13l-13 14l3 7l-12 12l19 8l9 -2l-32 35l10 19l-6 29l4 5l-4 4l4 1l-8 12l-11 7l3 4l24 5l2 4l-6 6l-1 26l-3 5l-29 -2l-13 10l0 11l5 9l-7 3l0 13l-4 0l6 16l7 4l3 17l-10 13l-27 -8l-4 10l10 7l-8 31l9 13l10 1l-7 9l6 8l-1 4l16 3l6 -11l13 1l11 9l0 -9l9 5l1 9l-14 7l3 1l-3 6l6 16l-6 -2l-4 -10l-18 0l-11 -6l-3 -10l-9 1l13 25l-6 9l2 7l16 -2l-3 -9l4 -5l2 4l22 2l6 15l5 0l11 -8l7 2l12 -11l-1 -7l10 2l6 -4l-2 13l11 -5l6 5l1 13l-4 0l1 4l16 7l14 0l-2 21l3 6l18 3l-5 21l-10 14l6 7l-12 -4l-2 5l-9 1l-1 9l-19 -9l-5 5l-9 -7l-10 1l-3 14l-16 5l-4 11l1 6l4 2l-2 7l-14 15l2 5l26 4l3 7l-10 13l-18 4l-8 14l-15 -3l-13 2l-3 5l-9 -7l-9 1l-10 18l-25 0l-7 -9l-8 5l-4 -8l-29 -12l-2 -9l-11 3l-13 -3l-7 -11l-13 -3l-24 -19l-5 -11l3 -7l-6 0l-6 -7l2 -6l-16 -3l-1 -5l-9 -1l-7 -9z"],"KL":["Kerala","केरल",2,"M7522 2598l-36 -74l7 -2l8 9l9 1l1 5l16 3l-2 6l6 7l6 0l-3 7l5 11l24 19l13 3l6 10l14 4l11 -3l3 10l29 12l3 9l-8 6l-10 -1l-1 7l3 5l15 4l13 10l-9 13l25 -3l-1 7l8 12l-8 2l-1 7l15 9l6 9l-1 10l-6 5l2 32l12 9l23 -13l5 7l4 8l-6 13l4 12l-7 35l5 4l10 -2l6 12l-17 40l-7 6l9 15l-6 21l9 11l-7 5l-6 18l-4 1l-11 -8l-46 -54l8 -2l-5 -1l10 -7l-9 1l-2 5l1 -4l-4 4l-7 -16l2 -6l-2 2l-5 -10l3 10l-8 -18l-12 -62l4 2l0 9l3 -4l3 18l-2 -16l4 4l3 14l-3 16l10 2l4 -3l-9 -4l-2 -27l-11 -14l-3 -12l-4 -2l3 13l-6 -12l0 -6l6 -7l-5 -3l1 7l-5 -2l-23 -55l-18 -60l-13 -11l-10 -25l-20 -20l9 1l-1 -5l-6 2l-5 -5l5 -1l-2 -8l9 -5l-18 4z"],"TN":["Tamil Nadu","तमिलनाडु",0,"M7985 2719l0 53l-22 -5l14 7l-21 -4l3 -4l-19 2l-10 5l-6 10l4 13l-35 48l-1 11l12 14l30 -1l1 8l10 8l-16 -9l-30 -3l-58 18l-23 22l-2 13l6 -2l-11 11l2 17l-7 13l-29 18l-17 4l-3 6l-25 -5l-21 -16l5 -1l5 -18l7 -5l-9 -11l6 -21l-9 -15l7 -6l17 -40l-6 -12l-10 2l-5 -4l7 -35l-4 -12l6 -13l-9 -15l-22 13l-13 -9l-2 -32l6 -5l1 -10l-6 -9l-15 -9l1 -7l8 -2l-8 -12l1 -7l-25 3l9 -13l-13 -10l-15 -4l-2 -12l10 1l14 -13l9 9l25 0l10 -18l9 -1l9 7l3 -5l13 -2l15 3l8 -14l18 -4l10 -13l-3 -7l-26 -4l-2 -5l14 -15l2 -7l-4 -2l-1 -6l4 -11l16 -5l3 -14l10 -1l9 7l7 -5l29 21l8 1l7 -11l8 -3l6 -22l8 -7l14 -2l4 4l6 -5l12 5l8 0l9 -11l6 2l11 -9l5 -12l11 6l10 -1l2 5l8 2l-2 -7l20 -8l1 -6l8 -5l0 -5l6 2l-1 5l17 -1l6 4l2 8l-10 59l-9 29l-22 25l7 -2l-16 28l-7 5l-1 -7l-10 0l3 12l11 3l-6 25l7 19l-14 9l8 -6l7 1l3 19l-1 18l-12 0l-2 7z"],"JH":["Jharkhand","झारखंड",2,"M8334 1386l11 -22l-6 -11l5 -5l31 1l19 -4l8 -9l11 17l3 -4l3 3l1 -4l11 -1l0 9l17 14l11 -9l7 1l14 -12l11 15l17 -4l1 5l19 -15l24 -1l6 -6l8 0l-1 -9l10 -12l10 1l6 6l13 -5l10 18l15 2l-1 12l17 9l4 -14l10 -8l11 1l6 -4l13 6l3 -8l12 2l9 -41l6 -6l7 0l4 -12l12 -1l10 -13l8 5l17 3l1 14l10 16l-3 15l-4 0l9 17l-5 4l-10 -1l5 9l-7 17l-11 7l4 7l-7 1l-3 7l-7 -2l-3 11l-12 2l-3 -6l-7 2l5 10l-5 9l-10 -3l3 6l-4 2l-25 -11l-6 7l-2 11l-39 11l-14 17l-14 -4l0 -9l-9 -3l-4 10l-17 3l6 6l-6 16l6 10l11 -1l18 16l33 2l-10 5l-1 16l19 10l2 8l13 4l2 5l-4 4l13 17l-16 8l-19 -11l-13 0l-33 -23l-10 6l5 16l-2 24l-14 11l-5 -3l1 -11l-11 5l-27 -8l-19 13l-12 -8l-11 0l11 -22l-3 -17l-16 8l-11 -3l-28 3l-10 9l-11 1l-13 -4l-11 -14l-10 -4l37 -32l-1 -11l-18 -5l-3 2l-9 -15l0 -21l-9 -2l7 -17l-2 -9l-7 2l0 6l-16 -4l-5 -20l-17 -16l-2 -12z"],"DL":["Delhi","दिल्ली",2,"M7720 912l3 10l8 7l2 19l-9 2l0 5l-5 2l-19 -13l-13 4l-4 -6l12 -12l-1 -13l13 -5z"],"CH":["Chandigarh","चंडीगढ़",2,"M7677 720l4 1l2 11l-5 1l-8 -8z"],"MP":["Madhya Pradesh","मध्य प्रदेश",3,"M7833 1114l23 10l15 -4l15 10l7 -1l13 36l-12 10l-2 11l3 4l-21 31l1 15l-38 9l-12 15l12 21l-5 19l-15 13l10 25l-5 10l13 11l1 10l6 -1l7 -9l32 19l16 -20l-10 -21l-15 -3l0 -19l-21 -42l7 -14l7 0l8 6l0 -14l5 -3l6 10l5 -12l2 10l5 1l-2 13l-7 6l1 7l12 -11l5 2l-3 9l26 1l-2 -14l5 -6l0 12l13 -6l-10 15l1 7l4 1l1 -7l8 3l7 -7l25 5l7 -3l-2 -9l35 -17l8 0l4 13l10 10l-15 10l3 8l11 0l0 -5l7 4l3 -3l-5 -7l9 1l1 -4l8 8l8 -1l-5 -7l11 -1l6 -6l2 3l-10 21l24 1l10 6l8 -5l6 -21l12 1l6 6l5 -3l-4 -3l11 -4l4 12l26 5l3 10l9 6l16 6l9 -3l0 8l5 -3l1 7l5 3l-1 6l10 -1l2 -8l17 3l11 -3l11 13l-9 4l3 22l-3 12l-6 3l13 18l-16 16l-14 7l-56 -7l-13 5l-13 -10l-6 2l7 16l-10 15l4 7l13 -5l17 4l10 13l8 0l8 6l-3 16l-3 5l-18 6l-1 9l-16 11l-1 18l-13 11l-22 11l-6 -6l-13 6l-7 -3l-4 18l-13 18l1 5l-10 -3l-6 14l-2 15l-8 6l-6 39l-5 2l-15 -7l-8 1l0 -9l-21 -16l-18 9l-16 2l-9 -6l-19 5l-8 -12l-23 -5l-4 6l-27 6l-3 8l-12 2l-37 -2l-2 -10l-4 -2l-46 23l-42 1l-6 -14l14 -2l-2 -16l-8 -6l-14 0l-11 7l-10 -2l-31 12l-3 12l-14 13l-1 14l-34 14l-12 -2l-6 -6l3 -4l-6 -18l-87 -3l-20 -17l-30 -4l-19 -11l-3 -23l-8 -7l-16 9l-12 -2l1 -12l-7 -14l-1 -11l14 -1l5 -6l-15 -3l-7 -9l12 0l22 -13l9 -18l-10 -6l-4 -16l40 -13l-20 -12l11 -13l22 -11l8 -14l-3 -19l7 -18l-10 -20l-14 -3l12 -17l-14 -8l7 -15l0 -11l10 12l8 -2l2 -10l-15 -2l-1 -13l18 7l10 -4l3 -14l19 -2l-3 6l3 6l-7 3l16 2l-11 5l-11 -5l0 16l26 3l30 -8l6 6l6 22l-3 3l-7 -2l-4 7l7 13l-5 12l6 7l-8 10l-20 -4l-4 5l11 17l9 3l4 -13l6 4l20 -8l-1 -8l14 -9l0 -18l5 -4l4 7l25 1l5 6l15 -10l1 9l10 6l9 -2l3 -5l-7 -11l-1 -23l7 0l4 7l14 -8l-5 -12l-23 -13l10 -6l-3 -12l15 -8l38 -5l-2 -27l-8 -3l-10 10l-26 3l-27 -7l-10 -8l-3 -9l-4 -17l4 -9l12 -11l10 0l17 -18l21 -14l9 0l13 -12l38 -15l18 -15l18 -2l2 -12z"],"CT":["Chhattisgarh","छत्तीसगढ़",1,"M8309 1409l13 -4l12 -19l17 6l3 12l17 16l5 20l16 4l0 -6l7 -2l2 9l-7 17l9 2l0 21l9 15l20 1l3 10l-16 19l-20 11l1 15l-4 6l-34 17l-6 8l1 7l-6 9l6 5l-1 7l-9 5l-14 30l5 16l-10 -2l-14 24l-18 -6l-30 3l-10 20l-10 9l-4 3l-7 -4l-1 33l8 9l0 38l19 8l9 -1l1 15l-12 8l-1 -7l-10 -3l-12 -1l-6 6l-8 -15l-13 -8l-7 4l-8 -10l-7 6l-5 13l22 15l-1 26l14 10l-2 18l7 31l-5 5l-3 12l-4 -2l-20 14l5 6l-22 22l-19 9l-7 30l-3 8l-4 0l-1 7l-23 -3l-13 6l-9 -29l2 -8l-9 1l-4 -8l-9 5l3 -8l-10 -20l-17 -15l-15 1l-9 -15l9 -9l-8 -15l14 -27l17 -14l14 13l11 -7l-2 -7l9 -7l-6 -7l-14 -6l-3 -9l-10 -4l-3 -8l-6 4l-7 -2l8 -6l-6 -4l1 -4l9 1l3 -13l-3 -8l-11 -2l0 -8l20 -10l1 -18l-2 -10l-12 1l8 -10l-2 -22l-8 -2l-3 -6l2 -14l22 -16l6 -44l8 -6l2 -15l6 -14l10 3l-1 -5l13 -18l4 -18l7 3l13 -6l6 6l22 -11l13 -11l1 -18l16 -11l1 -9l19 -7l5 -18l-7 -7l-9 -1l-10 -13l-17 -4l-13 5l-4 -7l10 -15l-7 -16l6 -2l13 10l13 -5l56 7l27 -16l3 -7l14 8z"],"HR":["Haryana","हरियाणा",1,"M7681 707l32 22l0 16l8 7l17 5l7 -2l-2 3l8 0l8 5l-2 9l-34 30l-17 42l1 6l5 2l-5 6l8 1l-2 29l9 21l-27 7l0 14l-12 12l4 6l13 -4l19 13l5 -2l0 -5l9 -2l5 6l9 3l3 4l-3 7l7 8l-7 19l6 10l-6 6l-24 10l-19 -2l4 6l-17 8l3 -47l-10 -9l-19 14l1 7l-10 5l-11 -9l3 -2l-4 -4l4 0l-3 -4l-15 -4l3 15l-8 -3l-9 4l5 21l-22 -2l-6 -9l6 -3l-2 -3l6 -10l-9 -2l9 -7l5 2l-12 -17l-19 -9l-18 -21l-10 -29l3 -6l-13 -12l0 -15l-5 3l-3 -7l-23 6l-25 -16l-22 7l-7 -11l7 -5l-4 -10l3 -17l-14 0l9 -10l-3 -9l13 4l17 -8l18 12l10 -5l0 9l4 4l5 -4l5 8l-7 7l6 12l7 -2l0 -5l15 -18l25 4l10 -6l9 8l15 -1l19 -11l-5 -8l7 -14l-4 -5l16 2l4 -7l4 9l8 2l11 -12l-10 -5l19 -10l0 -7l10 -1l7 6l0 -23l-7 -8l1 -16l-7 -7z"],"TG":["Telangana","तेलंगाना",2,"M7755 1969l-5 -7l6 -13l13 -6l2 -12l7 -1l6 -11l7 -3l-16 -21l9 -8l5 -14l-2 -3l12 -2l6 5l12 1l4 -18l9 -4l3 -16l7 -8l-7 -17l15 9l5 -2l25 4l15 18l27 14l7 -13l31 8l6 -6l16 -2l16 16l-2 26l-8 9l0 3l7 0l3 11l-4 11l17 13l20 -1l6 12l14 -2l9 7l19 28l-3 9l6 0l3 -5l4 8l9 -1l-2 8l8 28l14 -5l42 4l18 -11l3 5l-22 16l-10 28l-26 10l-7 7l-21 6l-7 14l-19 -3l-8 -6l-9 3l-3 7l-7 -4l-2 10l21 5l1 14l-21 -5l-14 -18l-10 0l-14 12l6 8l-11 19l-5 0l-3 -7l-11 -3l-50 16l-6 8l-1 26l-18 -2l-12 11l-5 -1l-1 8l-8 4l-26 -6l-26 5l0 9l-14 12l-20 -9l-24 2l-21 -5l3 -5l1 -26l6 -7l-29 -12l11 -7l8 -12l-4 -1l4 -4l-4 -5l6 -29l-10 -19l32 -35l-9 2l-19 -8l12 -12l-2 -8l12 -11l-7 -14l4 -5z"],"PY":["Puducherry","पुदुचेरी",1,"M7989 2607l-1 -6l-4 -4l-4 0l-4 4l-1 6l1 6l4 4l4 0l4 -4zM7990 2707l-1 -4l-4 -2l-4 0l-4 2l-1 4l1 4l4 2l4 0l4 -2zM8226 2128l-1 -3l-2 -2l-4 0l-2 2l-1 3l1 3l2 2l4 0l2 -2zM7557 2630l-1 -2l-2 -2l-2 0l-2 2l-1 2l1 2l2 2l2 0l2 -2z"],"DH":["Dadra and Nagar Haveli and Daman and Diu","दादरा नगर हवेली व दमन-दीव",0,"M7288 1759l-1 -3l-2 -2l-2 0l-2 2l-1 3l1 3l2 2l2 0l2 -2zM7285 1755l25 0l10 25l-10 20l-20 -5zM7108 1728l-2 -2l-5 -2l-6 0l-5 2l-2 2l2 2l5 2l6 0l5 -2z"],"LD":["Lakshadweep","लक्षद्वीप",0,"M7266 2743l-1 -4l-1 -3l-2 0l-1 3l-1 4l1 4l1 3l2 0l1 -3zM7221 2714l-1 -5l-1 -3l-2 0l-1 3l-1 5l1 5l1 3l2 0l1 -3zM7276 2688l-1 -2l-1 -2l-2 0l-1 2l-1 2l1 2l1 2l2 0l1 -2zM7368 2793l-1 -3l-1 -2l-2 0l-1 2l-1 3l1 3l1 2l2 0l1 -2zM7371 2718l-1 -2l-1 -2l-2 0l-1 2l-1 2l1 2l1 2l2 0l1 -2zM7281 2652l-1 -2l-1 -2l-2 0l-1 2l-1 2l1 2l1 2l2 0l1 -2zM7304 2972l-1 -7l-3 -3l-3 3l-1 7l1 7l3 3l3 -3zM7312 2790l0 -2l-1 -1l-2 0l-1 1l0 2l0 2l1 1l2 0l1 -1z"],"AN":["Andaman and Nicobar Islands","अंडमान और निकोबार",0,"M9285 2445l20 15l-5 50l-22 -20zM9275 2515l30 15l-10 55l-25 -25zM9265 2595l30 10l-10 50l-25 -10zM9250 2720l20 5l-5 25l-20 -5zM9285 2880l-1 -6l-4 -4l-4 0l-4 4l-1 6l1 6l4 4l4 0l4 -4zM9345 2985l20 15l-5 10l-15 -10zM9365 3060l30 20l-5 40l-20 -20z"]}, LB={"JK": [74.0, 33.9, 0], "LA": [77.2, 35.3, 1], "HP": [77.2, 31.9, 0], "PB": [75.3, 31.1, 0], "HR": [76.2, 29.4, 0], "UT": [79.1, 30.3, 0], "RJ": [73.8, 26.6, 1], "UP": [80.7, 27.0, 1], "BR": [85.6, 25.8, 1], "WB": [87.9, 24.0, 0], "JH": [85.5, 23.6, 1], "OR": [84.2, 20.6, 1], "CT": [82.0, 21.4, 1], "MP": [78.0, 23.7, 1], "GJ": [71.6, 22.6, 1], "MH": [76.0, 19.4, 1], "TG": [79.2, 17.9, 0], "AP": [79.6, 15.7, 1], "KA": [76.2, 14.6, 1], "TN": [78.4, 11.2, 1], "KL": [76.45, 10.4, 0], "AS": [92.7, 26.5, 0], "AR": [94.3, 28.2, 0], "NL": [94.4, 26.1, 0], "MN": [93.8, 24.8, 0]};
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const X=(lo)=>lo*100*.94, Y=(la)=>(38-la)*100;
+const SOIL={f:['वन एवं पर्वतीय मृदा','#3f8f4e'],a:['जलोढ़ मृदा','#b9d79b'],r:['लाल और पीली मृदा','#e08f86'],b:['काली मृदा','#8d8d8d'],l:['लैटेराइट मृदा','#f0b99b'],d:['शुष्क / मरुस्थलीय मृदा','#f4e8a3']};
+const SM={JK:'f',LA:'f',HP:'f',UT:'f',SK:'f',AR:'f',PB:'a',HR:'a',DL:'a',CH:'a',UP:'a',BR:'a',WB:'a',AS:'a',RJ:'d',GJ:'b',MH:'b',MP:'b',TG:'b',KA:'r',AP:'r',TN:'r',OR:'r',CT:'r',JH:'r',NL:'r',MN:'r',MZ:'r',ML:'r',TR:'r',KL:'l',GA:'l',AN:'r',LD:'l',PY:'r',DH:'b'};
+const RV=[['सिंधु','Indus',[[79.5,32.8],[78.5,33.3],[77.6,34.15],[76.8,34.5],[76,34.8],[75.3,35.3],[74.6,35.5],[73.7,35.55]]],
+['झेलम','Jhelum',[[75.25,33.5],[74.8,34.1],[74.55,34.35],[74.35,34.2],[73.5,34.35],[73.5,33.3]]],
+['चिनाब','Chenab',[[77,32.6],[76.3,32.9],[75.8,33.3],[75.2,33.1],[74.7,32.9]]],
+['रावी','Ravi',[[76.5,32.5],[76.1,32.55],[75.6,32.35],[75.1,32.0],[74.7,31.6]]],
+['ब्यास','Beas',[[77.1,32.4],[76.9,31.7],[76.3,31.65],[75.7,31.4],[75.2,31.15]]],
+['सतलुज','Sutlej',[[78.7,31.8],[77.65,31.45],[76.9,31.3],[76.43,31.4],[76.5,30.97],[75.8,30.9],[75.2,31.15],[74.6,30.9]]],
+['यमुना','Yamuna',[[78.45,31],[77.6,30.4],[77.25,28.65],[77.7,27.5],[78.0,27.2],[79.2,26.4],[80.5,25.9],[81.85,25.43]]],
+['चंबल','Chambal',[[75.7,22.5],[75.7,24.2],[75.85,25.2],[76.9,26.0],[77.9,26.7],[79.3,26.5]]],
+['गंगा','Ganga',[[79,30.9],[78.6,30.15],[78.17,29.95],[79.0,28.2],[80.0,27.0],[80.35,26.45],[81.85,25.43],[83,25.3],[85.1,25.6],[87,25.3],[87.9,24.8],[88.6,24.1]]],
+['घाघरा','Ghaghara',[[81.3,28.7],[82.2,27.4],[83,26.0],[84.7,25.8]]],
+['गंडक','Gandak',[[84.0,27.3],[84.6,26.4],[85.2,25.7]]],
+['कोसी','Kosi',[[87,26.8],[87.1,26.0],[87.2,25.4]]],
+['सोन','Son',[[82,23.7],[83,24.2],[84,24.5],[84.9,25.6]]],
+['ब्रह्मपुत्र','Brahmaputra',[[95,28.2],[95.35,28.07],[94.9,27.5],[93.8,26.9],[92.8,26.65],[91.75,26.2],[90.4,26.1],[89.98,25.95],[89.7,25.0]]],
+['लूनी','Luni',[[74.6,26.3],[73.5,26.0],[72.0,25.8],[71.2,24.6]]],
+['नर्मदा','Narmada',[[81.75,22.68],[79.95,23.1],[77.7,22.75],[76.15,22.25],[74.5,21.9],[73.75,21.83],[72.8,21.7],[72.5,21.6]]],
+['ताप्ती','Tapi',[[78.2,21.9],[76.2,21.3],[75.0,21.2],[73.8,21.2],[72.9,21.15],[72.65,21.0]]],
+['महानदी','Mahanadi',[[81.9,20.3],[83,21.1],[83.87,21.5],[84.8,20.8],[85.9,20.5],[86.7,20.3]]],
+['गोदावरी','Godavari',[[73.5,19.9],[75.3,19.7],[77.3,19.15],[79.45,18.75],[80.9,17.7],[81.8,17.0],[82.3,16.65]]],
+['भीमा','Bhima',[[73.5,19.0],[75.0,18.2],[76.7,17.0],[77.3,16.25]]],
+['कृष्णा','Krishna',[[73.65,17.95],[74.55,16.85],[75.9,16.3],[77.3,16.25],[78.4,16.2],[79.3,16.55],[80.6,16.5],[81.15,15.8]]],
+['तुंगभद्रा','Tungabhadra',[[75.7,14.0],[76.0,14.9],[76.34,15.27],[77.3,15.8],[78.1,15.9]]],
+['कावेरी','Kaveri',[[75.5,12.4],[76.55,12.42],[77.15,12.3],[77.8,12.0],[78.7,10.85],[79.5,10.8],[79.85,10.8]]]];
+const L={
+political:{n:'राज्य',t:'भारत के राज्य और केंद्रशासित प्रदेश',p:[]},
+soil:{n:'मिट्टी',t:'मृदा के प्रकार',p:[]},
+rivers:{n:'नदियाँ',t:'भारत की प्रमुख नदियाँ',p:[]},
+coal:{n:'कोयला',t:'कोयला खदानें',p:[['Bokaro',85.96,23.67,'n'],['Raniganj',87.13,23.62,'se'],['Talcher',85.23,20.95,'s'],['Neyveli',79.48,11.6,'se']]},
+iore:{n:'लौह अयस्क',t:'लौह अयस्क',p:[['Durg',81.28,21.19,'nw'],['Mayurbhanj',86.7,21.9,'se'],['Bailadila',81.25,18.7,'se'],['Bellary',76.92,15.14,'nw'],['Kudremukh',75.25,13.13,'sw']]},
+steel:{n:'लोहा-इस्पात',t:'लोहा और इस्पात संयंत्र',p:[['Bokaro',86.15,23.67,'n'],['Durgapur',87.31,23.55,'ne'],['Jamshedpur',86.2,22.8,'se'],['Bhilai',81.38,21.2,'nw'],['Vijaynagar',76.67,15.18,'sw'],['Salem',78.15,11.65,'se']]},
+cotton:{n:'सूती वस्त्र',t:'सूती वस्त्र उद्योग',p:[['Kanpur',80.35,26.45,'ne'],['Surat',72.83,21.17,'nw'],['Indore',75.86,22.72,'se'],['Mumbai',72.87,19.07,'sw'],['Coimbatore',76.96,11.0,'se']]},
+thermal:{n:'ताप विद्युत',t:'ताप विद्युत संयंत्र',p:[['Namrup',95.32,27.18,'nw'],['Singrauli',82.67,24.2,'se'],['Ramagundam',79.45,18.75,'se']]},
+nuclear:{n:'परमाणु बिजली',t:'परमाणु विद्युत संयंत्र',p:[['Narora',78.4,28.2,'ne'],['Kakrapar',73.35,21.24,'ne'],['Tarapur',72.66,19.83,'sw'],['Kalpakkam',80.17,12.55,'se']]},
+dams:{n:'बाँध',t:'प्रमुख बाँध',p:[['Salal',74.8,33.15,'nw'],['Bhakra Nangal',76.43,31.41,'w'],['Tehri',78.48,30.38,'e'],['Rana Pratap Sagar',75.57,24.91,'nw'],['Sardar Sarovar',73.75,21.83,'sw'],['Hirakud',83.87,21.52,'se'],['Tungabhadra',76.34,15.27,'sw'],['Nagarjuna Sagar',79.31,16.57,'se']]},
+oil:{n:'तेल क्षेत्र',t:'तेल क्षेत्र',p:[['Kalol',72.5,23.25,'nw'],['Ankleshwar',73.0,21.63,'ne'],['Bassein',72.5,19.4,'e'],['Mumbai High',71.3,19.3,'sw'],['Digboi',95.62,27.39,'ne'],['Naharkatia',95.35,27.28,'se']]},
+ports:{n:'बंदरगाह',t:'प्रमुख बंदरगाह',p:[['Kandla',70.22,23.03,'nw'],['Mumbai',72.85,18.95,'w'],['Marmagao',73.8,15.4,'w'],['New Mangalore',74.81,12.92,'w'],['Kochi',76.27,9.97,'sw'],['Tuticorin',78.2,8.76,'se'],['Chennai',80.3,13.1,'se'],['Vishakhapatnam',83.3,17.69,'se'],['Paradip',86.67,20.27,'se'],['Haldia',88.07,22.03,'ne']]},
+air:{n:'हवाई अड्डे',t:'अंतर्राष्ट्रीय हवाई अड्डे',p:[['Raja Sansi',74.8,31.71,'nw'],['Indira Gandhi Intl.',77.1,28.56,'ne'],['Netaji S. C. Bose',88.45,22.65,'se'],['Chhatrapati Shivaji',72.87,19.09,'sw'],['Rajiv Gandhi',78.43,17.24,'se'],['Meenambakkam',80.18,12.99,'se'],['Thiruvananthapuram',76.92,8.48,'s']]},
+soft:{n:'सॉफ्टवेयर पार्क',t:'सॉफ्टवेयर टेक्नोलॉजी पार्क',p:[['Noida',77.39,28.57,'ne'],['Gandhinagar',72.65,23.22,'w'],['Mumbai',72.87,19.07,'nw'],['Pune',73.86,18.52,'sw'],['Hyderabad',78.48,17.39,'se'],['Bengaluru',77.59,12.97,'sw'],['Chennai',80.27,13.08,'se'],['Thiruvananthapuram',76.95,8.52,'s']]},
+move:{n:'राष्ट्रीय आंदोलन',t:'भारतीय राष्ट्रीय आंदोलन के केंद्र',p:[['Amritsar',74.87,31.63,'nw'],['Chauri Chaura',83.65,26.65,'nw'],['Champaran',84.9,26.8,'ne'],['Ahmedabad',72.57,23.03,'w'],['Kheda',72.68,22.75,'ne'],['Dandi',72.8,20.88,'sw']]},
+cong:{n:'कांग्रेस अधिवेशन',t:'कांग्रेस के अधिवेशन',p:[['Nagpur (Dec. 1920)',79.09,21.15,'sw'],['Calcutta (Sept. 1920, special)',88.36,22.57,'se'],['Madras (Dec. 1927)',80.27,13.08,'se']]}
+};
+const NOTE={soil:'मृदा का रंग राज्य-स्तर पर अनुमानित है; वास्तविक मृदा-सीमाएँ राज्यों की सीमा से मेल नहीं खातीं।',cong:'अधिवेशन: कलकत्ता (विशेष, सितंबर 1920), नागपुर (दिसंबर 1920), मद्रास (दिसंबर 1927)। लाहौर (दिसंबर 1929) आज पाकिस्तान में है, इसलिए नक्शे पर नहीं दिखता।',political:'जम्मू-कश्मीर व लद्दाख की रूपरेखा भारत सरकार के आधिकारिक मानचित्र की तरह (PoK, गिलगित-बाल्टिस्तान, अक्साई चिन सहित) दिखाई गई है; यह अनुमानित रूपरेखा है, सटीक सर्वे ऑफ़ इंडिया सीमा नहीं।'};
+const INFO={JK:['श्रीनगर (ग्रीष्म) / जम्मू (शीत)','42,241','1.25 करोड़','उर्दू, कश्मीरी, डोगरी','2019 (केंद्रशासित)','उत्तर'],LA:['लेह','59,146','2.74 लाख','लद्दाखी, हिंदी','2019 (केंद्रशासित)','उत्तर'],HP:['शिमला','55,673','68.6 लाख','हिंदी, पहाड़ी','1971','उत्तर'],PB:['चंडीगढ़','50,362','2.77 करोड़','पंजाबी','1966','उत्तर'],HR:['चंडीगढ़','44,212','2.54 करोड़','हिंदी','1966','उत्तर'],UT:['देहरादून (शीत), गैरसैंण (ग्रीष्म)','53,483','1.01 करोड़','हिंदी, गढ़वाली, कुमाऊँनी','2000','उत्तर'],DL:['नई दिल्ली','1,483','1.68 करोड़','हिंदी, पंजाबी, उर्दू','NCT (1991)','उत्तर'],CH:['चंडीगढ़','114','10.6 लाख','हिंदी, पंजाबी, अंग्रेज़ी','1966 (केंद्रशासित)','उत्तर'],UP:['लखनऊ','2,40,928','19.98 करोड़','हिंदी, उर्दू','1950','उत्तर'],
+RJ:['जयपुर','3,42,239','6.85 करोड़','हिंदी, राजस्थानी','1956','पश्चिम'],GJ:['गांधीनगर','1,96,024','6.04 करोड़','गुजराती','1960','पश्चिम'],MH:['मुंबई','3,07,713','11.24 करोड़','मराठी','1960','पश्चिम'],GA:['पणजी','3,702','14.6 लाख','कोंकणी','1987','पश्चिम'],DH:['दमन','603','5.85 लाख','गुजराती, हिंदी, कोंकणी','2020 (विलय)','पश्चिम'],
+MP:['भोपाल','3,08,245','7.27 करोड़','हिंदी','1956','मध्य'],CT:['रायपुर','1,35,192','2.55 करोड़','हिंदी, छत्तीसगढ़ी','2000','मध्य'],
+BR:['पटना','94,163','10.41 करोड़','हिंदी, मैथिली','1912 (बंगाल से अलग)','पूर्व'],JH:['रांची','79,714','3.30 करोड़','हिंदी','2000','पूर्व'],OR:['भुवनेश्वर','1,55,707','4.20 करोड़','ओड़िया','1936','पूर्व'],WB:['कोलकाता','88,752','9.13 करोड़','बांग्ला','1950','पूर्व'],AN:['पोर्ट ब्लेयर (श्री विजयपुरम)','8,249','3.81 लाख','हिंदी, बांग्ला, तमिल','1956 (केंद्रशासित)','पूर्व'],
+AS:['दिसपुर','78,438','3.12 करोड़','असमिया','1950','उत्तर-पूर्व'],AR:['ईटानगर','83,743','13.8 लाख','अंग्रेज़ी, न्यीशी','1987','उत्तर-पूर्व'],NL:['कोहिमा','16,579','19.8 लाख','अंग्रेज़ी','1963','उत्तर-पूर्व'],MN:['इंफाल','22,327','28.6 लाख','मणिपुरी (मैतेई)','1972','उत्तर-पूर्व'],MZ:['आइज़ोल','21,081','10.97 लाख','मिज़ो','1987','उत्तर-पूर्व'],TR:['अगरतला','10,486','36.7 लाख','बांग्ला, कोकबोरोक','1972','उत्तर-पूर्व'],ML:['शिलांग','22,429','29.7 लाख','खासी, गारो, अंग्रेज़ी','1972','उत्तर-पूर्व'],SK:['गंगटोक','7,096','6.1 लाख','नेपाली, सिक्किमी','1975','उत्तर-पूर्व'],
+KA:['बेंगलुरु','1,91,791','6.11 करोड़','कन्नड़','1956','दक्षिण'],KL:['तिरुवनंतपुरम','38,863','3.34 करोड़','मलयालम','1956','दक्षिण'],TN:['चेन्नई','1,30,058','7.21 करोड़','तमिल','1950','दक्षिण'],AP:['अमरावती','1,62,968','4.95 करोड़','तेलुगु','1956 / 2014 (पुनर्गठन)','दक्षिण'],TG:['हैदराबाद','1,12,077','3.50 करोड़','तेलुगु, उर्दू','2014','दक्षिण'],PY:['पुदुचेरी','479','12.5 लाख','तमिल, तेलुगु, मलयालम, फ्रेंच','केंद्रशासित','दक्षिण'],LD:['कवरत्ती','32','64,473','मलयालम, महल','1956 (केंद्रशासित)','दक्षिण']};
+const IK=Object.keys(INFO),HIN=k=>ST[k][1];
+/* ===== bilingual helpers ===== */
+let lg='hi',cls=10,sec='quiz',sub='map',cur='political',q=null,score=0,tot=0,done=false,moved=false;
+const h=(a,b)=>lg==='hi'?a:b;
+const SN=k=>h(ST[k][1],ST[k][0]);
+const REG={'उत्तर':'North','दक्षिण':'South','पूर्व':'East','पश्चिम':'West','मध्य':'Central','उत्तर-पूर्व':'North-East'};
+const RGK=Object.keys(REG),RG=k=>h(INFO[k][5],REG[INFO[k][5]]);
+const EC={JK:['Srinagar (summer) / Jammu (winter)','Urdu, Kashmiri, Dogri'],LA:['Leh','Ladakhi, Hindi'],HP:['Shimla','Hindi, Pahari'],PB:['Chandigarh','Punjabi'],HR:['Chandigarh','Hindi'],UT:['Dehradun (winter) / Gairsain (summer)','Hindi, Garhwali, Kumaoni'],DL:['New Delhi','Hindi, Punjabi, Urdu'],CH:['Chandigarh','Hindi, Punjabi, English'],UP:['Lucknow','Hindi, Urdu'],RJ:['Jaipur','Hindi, Rajasthani'],GJ:['Gandhinagar','Gujarati'],MH:['Mumbai','Marathi'],GA:['Panaji','Konkani'],DH:['Daman','Gujarati, Hindi, Konkani'],MP:['Bhopal','Hindi'],CT:['Raipur','Hindi, Chhattisgarhi'],BR:['Patna','Hindi, Maithili'],JH:['Ranchi','Hindi'],OR:['Bhubaneswar','Odia'],WB:['Kolkata','Bengali'],AN:['Port Blair (Sri Vijaya Puram)','Hindi, Bengali, Tamil'],AS:['Dispur','Assamese'],AR:['Itanagar','English, Nyishi'],NL:['Kohima','English'],MN:['Imphal','Meitei (Manipuri)'],MZ:['Aizawl','Mizo'],TR:['Agartala','Bengali, Kokborok'],ML:['Shillong','Khasi, Garo, English'],SK:['Gangtok','Nepali, Sikkimese'],KA:['Bengaluru','Kannada'],KL:['Thiruvananthapuram','Malayalam'],TN:['Chennai','Tamil'],AP:['Amaravati','Telugu'],TG:['Hyderabad','Telugu, Urdu'],PY:['Puducherry','Tamil, Telugu, Malayalam, French'],LD:['Kavaratti','Malayalam, Mahl']};
+const CP=k=>h(INFO[k][0],EC[k][0]),LGG=k=>h(INFO[k][3],EC[k][1]);
+const FM=k=>lg==='hi'?INFO[k][4]:INFO[k][4].replace('केंद्रशासित','Union Territory').replace('पुनर्गठन','reorganised').replace('बंगाल से अलग','separated from Bengal').replace('विलय','merged');
+const UTS=['JK','LA','DL','CH','PY','LD','AN','DH'];
+const LE={political:'States',soil:'Soil types',rivers:'Rivers',coal:'Coal mines',iore:'Iron ore',steel:'Iron & steel plants',cotton:'Cotton textile',thermal:'Thermal power',nuclear:'Nuclear power',dams:'Dams',oil:'Oil fields',ports:'Ports',air:'International airports',soft:'Software parks',move:'National movement',cong:'Congress sessions'};
+const LN=k=>h(L[k].t,LE[k]);
+const LF={coal:['कोयला खदान: ऊर्जा और उद्योग का मुख्य ईंधन यहाँ से निकलता है।','Coal mining area: the main fuel for power and industry.'],iore:['लौह अयस्क खदान: इस्पात उद्योग का कच्चा माल।','Iron-ore mine: raw material for the steel industry.'],steel:['लोहा-इस्पात संयंत्र: कोयला और लौह अयस्क के पास बसे।','Iron and steel plant: located near coal and iron-ore belts.'],cotton:['सूती वस्त्र उद्योग का प्रमुख केंद्र।','A major centre of the cotton textile industry.'],thermal:['ताप विद्युत संयंत्र: कोयले से बिजली बनती है।','Thermal power plant: electricity from coal.'],nuclear:['परमाणु विद्युत संयंत्र: यूरेनियम से बिजली।','Nuclear power plant: electricity from uranium.'],dams:['बहुउद्देशीय बाँध: सिंचाई, बिजली और बाढ़ नियंत्रण।','Multipurpose dam: irrigation, hydro-power and flood control.'],oil:['तेल क्षेत्र: खनिज तेल (पेट्रोलियम) का उत्पादन।','Oil field: crude petroleum is produced here.'],ports:['प्रमुख बंदरगाह: आयात-निर्यात का द्वार।','Major port: gateway for imports and exports.'],air:['अंतर्राष्ट्रीय हवाई अड्डा: विदेशी उड़ानें यहीं से।','International airport: handles overseas flights.'],soft:['सॉफ्टवेयर टेक्नोलॉजी पार्क: आईटी उद्योग का केंद्र।','Software technology park: hub of the IT industry.'],move:['राष्ट्रीय आंदोलन से जुड़ा ऐतिहासिक स्थान।','Historic site linked to the national movement.'],cong:['यहाँ कांग्रेस का अधिवेशन हुआ था।','Venue of an Indian National Congress session.']};
+RV.push(['माही','Mahi',[[74.9,22.5],[74.5,23.3],[74.0,23.6],[73.4,23.2],[73.0,22.5],[72.5,22.2]]]);
+/* length km, region [hi,en], feature [hi,en] — parallel to RV */
+const RI={'Indus':[3180,['लद्दाख (भारत में 709 किमी)','Ladakh (709 km in India)'],['सिंधु घाटी सभ्यता की नदी; तिब्बत से निकलती है।','River of the Indus Valley civilisation; rises in Tibet.']],
+'Jhelum':[725,['जम्मू-कश्मीर','Jammu & Kashmir'],['कश्मीर घाटी की मुख्य नदी, श्रीनगर इसी पर है।','Main river of the Kashmir valley; Srinagar lies on it.']],
+'Chenab':[960,['हिमाचल, जम्मू-कश्मीर','Himachal, J&K'],['चंद्रा और भागा के संगम से बनती है।','Formed by the meeting of Chandra and Bhaga.']],
+'Ravi':[720,['हिमाचल, पंजाब','Himachal, Punjab'],['पंजाब की पाँच नदियों में से एक।','One of the five rivers of Punjab.']],
+'Beas':[470,['हिमाचल, पंजाब','Himachal, Punjab'],['रोहतांग के पास ब्यास कुंड से निकलती है; पूरी तरह भारत में।','Rises near Rohtang; flows entirely in India.']],
+'Sutlej':[1450,['हिमाचल, पंजाब','Himachal, Punjab'],['भाखड़ा-नांगल बाँध इसी पर है।','Bhakra-Nangal dam is built on it.']],
+'Yamuna':[1376,['उत्तराखंड, हरियाणा, दिल्ली, उ.प्र.','Uttarakhand, Haryana, Delhi, UP'],['यमुनोत्री से निकलकर प्रयागराज में गंगा से मिलती है।','Rises at Yamunotri; joins the Ganga at Prayagraj.']],
+'Chambal':[960,['म.प्र., राजस्थान, उ.प्र.','MP, Rajasthan, UP'],['यमुना की सहायक नदी; बीहड़ों और घड़ियाल अभयारण्य के लिए प्रसिद्ध।','Tributary of the Yamuna; known for ravines and gharial sanctuary.']],
+'Ganga':[2525,['उत्तराखंड से पश्चिम बंगाल तक','Uttarakhand to West Bengal'],['राष्ट्रीय नदी; गंगोत्री से निकलती है, हुगली इसकी शाखा है।','National river; rises at Gangotri, Hooghly is its distributary.']],
+'Ghaghara':[1080,['उ.प्र., बिहार','UP, Bihar'],['गंगा की सबसे बड़ी सहायक नदियों में से एक।','One of the largest tributaries of the Ganga.']],
+'Gandak':[630,['उ.प्र., बिहार','UP, Bihar'],['नेपाल से आती है; बिहार में गंगा से मिलती है।','Comes from Nepal; joins the Ganga in Bihar.']],
+'Kosi':[729,['बिहार','Bihar'],['“बिहार का शोक” कही जाती है, बाढ़ के कारण।','Called the “Sorrow of Bihar” for its floods.']],
+'Son':[784,['म.प्र., छत्तीसगढ़, बिहार','MP, Chhattisgarh, Bihar'],['अमरकंटक से निकलकर गंगा में मिलती है।','Rises at Amarkantak; joins the Ganga.']],
+'Brahmaputra':[2900,['अरुणाचल, असम (भारत में 916 किमी)','Arunachal, Assam (916 km in India)'],['तिब्बत में सांगपो, अरुणाचल में सियांग; माजुली द्वीप इसी में है।','Tsangpo in Tibet, Siang in Arunachal; Majuli island is in it.']],
+'Luni':[495,['राजस्थान','Rajasthan'],['थार मरुस्थल की मुख्य नदी; कच्छ के रण में विलीन।','Main river of the Thar; ends in the Rann of Kutch.']],
+'Narmada':[1312,['म.प्र., महाराष्ट्र, गुजरात','MP, Maharashtra, Gujarat'],['पश्चिम की ओर बहने वाली सबसे बड़ी नदी; दरार घाटी में बहती है।','Largest west-flowing river; flows in a rift valley.']],
+'Tapi':[724,['म.प्र., महाराष्ट्र, गुजरात','MP, Maharashtra, Gujarat'],['पश्चिम की ओर बहती है; सूरत इसी के तट पर है।','West-flowing; Surat lies on its bank.']],
+'Mahanadi':[858,['छत्तीसगढ़, ओडिशा','Chhattisgarh, Odisha'],['हीराकुंड बाँध इसी पर है।','Hirakud dam is built on it.']],
+'Godavari':[1465,['महाराष्ट्र, तेलंगाना, आंध्र प्रदेश','Maharashtra, Telangana, Andhra Pradesh'],['प्रायद्वीप की सबसे लंबी नदी; “दक्षिण गंगा”।','Longest peninsular river; the “Dakshin Ganga”.']],
+'Bhima':[861,['महाराष्ट्र, कर्नाटक','Maharashtra, Karnataka'],['कृष्णा की प्रमुख सहायक नदी।','Major tributary of the Krishna.']],
+'Krishna':[1400,['महाराष्ट्र, कर्नाटक, तेलंगाना, आंध्र प्रदेश','Maharashtra, Karnataka, Telangana, Andhra Pradesh'],['महाबलेश्वर से निकलती है; नागार्जुन सागर बाँध इसी पर है।','Rises at Mahabaleshwar; Nagarjuna Sagar dam is on it.']],
+'Tungabhadra':[531,['कर्नाटक, आंध्र प्रदेश','Karnataka, Andhra Pradesh'],['कृष्णा की सहायक; हंपी इसी के तट पर है।','Tributary of the Krishna; Hampi lies on its bank.']],
+'Kaveri':[800,['कर्नाटक, तमिलनाडु','Karnataka, Tamil Nadu'],['“दक्षिण की गंगा”; शिवसमुद्रम जलप्रपात इसी पर है।','“Ganga of the South”; Shivasamudram falls are on it.']],
+'Mahi':[580,['म.प्र., राजस्थान, गुजरात','MP, Rajasthan, Gujarat'],['कर्क रेखा को दो बार पार करती है; खंभात की खाड़ी में गिरती है।','Crosses the Tropic of Cancer twice; falls into the Gulf of Khambhat.']]};
+const SMALL=[['SK',88.5,27.5,'n'],['ML',91.3,25.45,'s'],['TR',91.7,23.8,'s'],['MZ',92.9,23.2,'se'],['MN',93.9,24.7,'e'],['NL',94.4,26.0,'e'],['DL',77.2,28.6,'w'],['CH',76.78,30.73,'nw'],['GA',73.9,15.3,'w'],['PY',79.8,11.93,'e'],['LD',72.6,10.5,'w'],['AN',92.8,12.0,'w'],['DH',72.9,20.3,'w']];
+/* ===== map build ===== */
+const map=$('map'),pt=$('pt'),rv=$('rv'),svg=$('svg'),lbl=el('g',{},svg),gs={};
+for(const k in ST){const d=ST[k][3],g=el('g',{class:'st c'+ST[k][2],'data-k':k},map);el('path',{class:'o',d},g);el('path',{class:'f',d},g);gs[k]=g}
+let vb={x:6300,y:100,w:3010,h:3150};const V0={...vb};
+const px=()=>vb.w/svg.clientWidth;
+const setVB=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);draw()};
+const D={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0],ne:[1,-1],nw:[-1,-1],se:[1,1],sw:[-1,1]};
+function tagAt(nm,lo,la,dr,s,dcls,idx){const x=X(lo),y=Y(la),[dx,dy]=D[dr],g=el('g',{class:'tag'},pt);
+ const tx=el('text',{'font-size':11.5*s},g);tx.textContent=nm;const bb=tx.getBBox();const w=bb.width+14*s,hh=bb.height+6*s,gap=30*s;
+ let cx=x+dx*(gap+(dx?w/2:0)),cy=y+dy*(gap+(dy?hh/2:0));if(!dx)cx=x;if(!dy)cy=y;
+ const ex=Math.max(cx-w/2,Math.min(x,cx+w/2)),ey=Math.max(cy-hh/2,Math.min(y,cy+hh/2));
+ el('line',{class:'ld',x1:x,y1:y,x2:ex,y2:ey},pt);const r=el('rect',{x:cx-w/2,y:cy-hh/2,width:w,height:hh,rx:5*s},g);g.insertBefore(r,tx);
+ tx.setAttribute('x',cx-bb.width/2-bb.x);tx.setAttribute('y',cy-bb.height/2-bb.y);pt.appendChild(g);
+ const c=el('circle',{class:'dot'+(dcls?' '+dcls:''),cx:x,cy:y,r:5.5*s},pt);if(idx!=null)c.dataset.pi=idx;return c}
+function riverD(p){const q0=p.map(([a,b])=>[X(a),Y(b)]);let d='M'+q0[0].join(' ');for(let i=1;i<q0.length;i++){const m=[(q0[i-1][0]+q0[i][0])/2,(q0[i-1][1]+q0[i][1])/2];d+='Q'+q0[i-1].join(' ')+' '+m.join(' ')}return d+'L'+q0[q0.length-1].join(' ')}
+const marks={};
+const TINY=['DL','CH','PY','LD','AN','DH'];
+function draw(){const s=px();pt.innerHTML='';rv.innerHTML='';lbl.innerHTML='';const learn=sec==='learn',mq=!learn&&sub==='map'&&q;
+ if(learn&&(cur==='political'||cur==='soil')){for(const k in LB){const [lo,la,m]=LB[k];const t=el('text',{class:'sl',x:X(lo),y:Y(la),'font-size':(m?10.5:9)*s},lbl);t.textContent=SN(k)}
+  SMALL.forEach(([k,lo,la,dr])=>tagAt(SN(k),lo,la,dr,s,'sm'))}
+ if((learn&&cur==='rivers')||(mq&&q.kind==='river')){RV.forEach((r,i)=>{const d=riverD(r[2]);el('path',{class:'riv '+(marks[i]||''),d},rv);el('path',{class:'rh','data-i':i,d},rv);
+  if(learn){const m=r[2][Math.floor(r[2].length/2)];const t=el('text',{class:'rl',x:X(m[0])+60*s,y:Y(m[1])-30*s,'font-size':10.5*s},rv);t.textContent=h(r[0],r[1])}})}
+ if(learn)L[cur].p.forEach((p,i)=>tagAt(p[0],p[1],p[2],p[3],s,'',i));
+ if(mq){
+  if(q.kind==='state'){SMALL.filter(a=>TINY.includes(a[0])).forEach(([k,lo,la])=>el('circle',{class:'hp','data-k':k,cx:X(lo),cy:Y(la),r:12*s},pt));
+   if(done&&TINY.includes(q.k)){const a=SMALL.find(z=>z[0]===q.k);el('circle',{class:'ring',cx:X(a[1]),cy:Y(a[2]),r:16*s},pt)}}
+  if(q.kind==='place'&&!done)L[q.key].p.forEach((pp,ii)=>el('circle',{class:'dot pk','data-pk':ii,cx:X(pp[1]),cy:Y(pp[2]),r:6.5*s},pt));
+  if(q.kind==='id'||q.kind==='place'){if(!done&&q.kind==='id')el('circle',{class:'dot tgt',cx:X(q.p[1]),cy:Y(q.p[2]),r:7*s},pt);
+   if(done){tagAt(q.p[0],q.p[1],q.p[2],q.p[3],s,q.res==='ok'?'okd':'revd');if(q.click&&q.res==='no')el('circle',{class:'dot nod',cx:q.click.x,cy:q.click.y,r:5*s},pt)}}}}
+/* ===== details side panel ===== */
+function placeState(p){const sp=svg.createSVGPoint();for(const [a,b] of [[0,0],[40,0],[-40,0],[0,40],[0,-40],[70,70],[-70,70]]){sp.x=p[1]*100+a;sp.y=(38-p[2])*100+b;for(const k of Object.keys(gs).reverse())if(gs[k].children[1].isPointInFill(sp))return k}return null}
+function detail(t,k,extra){const s=$('side');s.style.display='block';let H='';
+ if(t==='state'){const i=INFO[k];H=`<h3>${SN(k)} <small>${h(ST[k][0],ST[k][1])}</small></h3><dl><dt>${h('राजधानी','Capital')}</dt><dd>${CP(k)}</dd><dt>${h('क्षेत्र','Zone')}</dt><dd>${RG(k)}${h(' भारत',' India')}</dd><dt>${h('क्षेत्रफल','Area')}</dt><dd>${i[1]} ${h('वर्ग किमी','sq km')}</dd><dt>${h('जनसंख्या','Population')}</dt><dd>${i[2]} (${h('जनगणना 2011','Census 2011')})</dd><dt>${h('भाषा','Languages')}</dt><dd>${LGG(k)}</dd><dt>${h('गठन','Formed')}</dt><dd>${FM(k)}</dd></dl>`.replace(`<dt>${h('गठन','Formed')}</dd>`,`<dt>${h('गठन','Formed')}</dt>`)}
+ else if(t==='river'){const r=RV[k],i=RI[r[1]];H=`<h3>${h(r[0],r[1])} <small>${h(r[1],r[0])}</small></h3><dl><dt>${h('लंबाई','Length')}</dt><dd>${i[0].toLocaleString()} ${h('किमी','km')}</dd><dt>${h('क्षेत्र','Region')}</dt><dd>${h(i[1][0],i[1][1])}</dd><dt>${h('विशेषता','Feature')}</dt><dd>${h(i[2][0],i[2][1])}</dd></dl>`}
+ else if(t==='place'){const p=extra[k],st=placeState(p),lk=extra.key;H=`<h3>${p[0]}</h3><dl><dt>${h('प्रकार','Type')}</dt><dd>${LN(lk)}</dd><dt>${h('राज्य','State')}</dt><dd>${st?SN(st):h('अपतटीय / तट के पास','Offshore / near coast')}</dd><dt>${h('विशेषता','Feature')}</dt><dd>${LF[lk]?h(LF[lk][0],LF[lk][1]):''}</dd></dl>`}
+ s.innerHTML=H}
+const HINT=()=>{const s=$('side');s.style.display='block';s.innerHTML=`<h3>${h('विवरण पैनल','Details panel')}</h3><p style="margin:0;color:var(--mute)">${h('किसी राज्य, नदी या स्थान पर टैप करें — नाम, लंबाई, क्षेत्र और विशेषता यहाँ दिखेगी।','Tap a state, river or place — name, length, region and features appear here.')}</p>`};
+function selMark(k){for(const x in gs)gs[x].classList.remove('sel');if(k&&gs[k])gs[k].classList.add('sel')}
+/* ===== questions ===== */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const gcd=(a,b)=>b?gcd(b,a%b):a,fact=n=>n<2?1:n*fact(n-1);
+const TRIG=[['sin 30°','1/2'],['cos 60°','1/2'],['sin 90°','1'],['cos 0°','1'],['tan 45°','1'],['sin 45°','1/√2'],['cos 30°','√3/2'],['tan 30°','1/√3'],['sin 60°','√3/2'],['tan 60°','√3'],['cos 90°','0'],['sin 0°','0']];
+const DER=[['d/dx (sin x)','cos x'],['d/dx (cos x)','−sin x'],['d/dx (eˣ)','eˣ'],['d/dx (log x)','1/x'],['d/dx (tan x)','sec²x'],['∫ cos x dx','sin x + C'],['∫ eˣ dx','eˣ + C'],['∫ (1/x) dx','log|x| + C']];
+function opts(a,w){const s=new Set([String(a)]);let i=0;while(s.size<4&&i++<60)s.add(String(w()));return [String(a),sh([...s])]}
+const num=(a,sp)=>{let n=0;return opts(a,()=>a+pick([-1,1,2,-2,3,-3,5,10,-10])*(sp||1)*(++n>3?2:1))};
+const MQ=(t,...r)=>({txt:t,ans:r[0],opts:r[1]});
+const GEN={
+8:[()=>{const n=R(2,20)*20,p=pick([5,10,15,20,25,40,50]);return MQ(h(`${n} का ${p}% कितना होता है?`,`What is ${p}% of ${n}?`),...num(n*p/100,1))},
+()=>{const a=R(6,19);return MQ(h(`${a} का घन (a³) कितना है?`,`What is the cube of ${a}?`),...num(a**3,a))},
+()=>{const a=R(6,25);return MQ(`√${a*a} = ?`,...num(a,1))},
+()=>{const a=R(2,6),x=R(2,9),b=R(1,9);return MQ(h(`हल कीजिए: ${a}x − ${b} = ${a*x-b}`,`Solve: ${a}x − ${b} = ${a*x-b}`),...num(x,1))},
+()=>{const P=R(1,10)*1000,r=R(2,10),t=R(1,5);return MQ(h(`₹${P} पर ${r}% वार्षिक दर से ${t} वर्ष का साधारण ब्याज?`,`Simple interest on ₹${P} at ${r}% p.a. for ${t} years?`),...num(P*r*t/100,P/100))},
+()=>{const c=R(2,20)*100,g=pick([10,20,25]);return MQ(h(`क्रय-मूल्य ₹${c} और लाभ ${g}% हो, तो विक्रय-मूल्य?`,`Cost price ₹${c}, profit ${g}%: selling price?`),...num(c*(100+g)/100,c/20))}],
+9:[()=>{const a=R(1,6),b=R(1,9),c=R(2,5);return MQ(`p(x) = x² + ${a}x − ${b}  →  p(${c}) = ?`,...num(c*c+a*c-b,2))},
+()=>{const k=R(1,5);return MQ(h(`भुजाएँ ${3*k}, ${4*k}, ${5*k} सेमी वाले त्रिभुज का क्षेत्रफल (सेमी²)?`,`Area (cm²) of a triangle with sides ${3*k}, ${4*k}, ${5*k} cm?`),...num(6*k*k,k))},
+()=>{const g=R(2,9),m=R(2,6),n=m+R(1,4);return MQ(h(`${g*m} और ${g*n} का HCF = ?`,`HCF of ${g*m} and ${g*n} = ?`),...opts(g*gcd(m,n),()=>g*pick([2,3,4])+R(0,2)))},
+()=>{const k=R(1,4);return MQ(h(`r = ${7*k} सेमी वाले गोले का पृष्ठीय क्षेत्रफल (π = 22/7)?`,`Surface area of a sphere with r = ${7*k} cm (π = 22/7)?`),...num(616*k*k,k*100))},
+()=>{const a=[R(2,9),R(2,9),R(2,9),R(2,9)];const m=R(3,9),s=a.reduce((x,y)=>x+y,0);a.push(5*m-s>0?5*m-s:R(2,9));const sum=a.reduce((x,y)=>x+y,0);return MQ(h(`आँकड़ों ${a.join(', ')} का माध्य?`,`Mean of ${a.join(', ')}?`),...opts((sum/5).toFixed(1).replace('.0',''),()=>(sum/5+pick([-1,1,2,-2,.5])).toFixed(1).replace('.0','')))},
+()=>MQ(h('बहुपद x³ − 6x² + 11x − 6 का एक शून्यक है:','A zero of x³ − 6x² + 11x − 6 is:'),...opts(2,()=>pick([0,4,5,-1,-2,6])))],
+10:[()=>{const a=R(1,6),b=R(1,6);return MQ(h(`x² − ${a+b}x + ${a*b} = 0 के मूल हैं:`,`Roots of x² − ${a+b}x + ${a*b} = 0:`),...opts(`${Math.min(a,b)}, ${Math.max(a,b)}`,()=>`${R(1,7)}, ${R(1,8)}`))},
+()=>{const a=R(2,9),d=R(2,6),n=R(6,15);return MQ(h(`AP: ${a}, ${a+d}, ${a+2*d}, … का ${n}वाँ पद?`,`${n}th term of the AP ${a}, ${a+d}, ${a+2*d}, …?`),...num(a+(n-1)*d,d))},
+()=>{const a=R(2,9),d=R(2,5),n=2*R(2,6);return MQ(h(`AP: पहला पद ${a}, सार्व अंतर ${d} के पहले ${n} पदों का योग?`,`Sum of first ${n} terms of AP with a = ${a}, d = ${d}?`),...num(n/2*(2*a+(n-1)*d),n))},
+()=>{const k=R(1,6);return MQ(h(`बिंदुओं (0,0) और (${3*k},${4*k}) के बीच की दूरी?`,`Distance between (0,0) and (${3*k},${4*k})?`),...num(5*k,1))},
+()=>{const p=pick(TRIG);return MQ(h(`${p[0]} का मान?`,`Value of ${p[0]}?`),...opts(p[1],()=>pick(TRIG)[1]))},
+()=>{const m=R(1,5),a=(6-m)+'/6';return MQ(h(`पासा फेंकने पर ${m} से बड़ी संख्या आने की प्रायिकता?`,`Probability of a number greater than ${m} on a die?`),...opts(a,()=>R(0,6)+'/6'))}],
+11:[()=>{const n=R(5,9),r=R(2,3);return MQ(`ⁿCᵣ: ${n}C${r} = ?`,...num(fact(n)/(fact(r)*fact(n-r)),3))},
+()=>{const n=R(5,8),r=R(2,3);return MQ(`ⁿPᵣ: ${n}P${r} = ?`,...num(fact(n)/fact(n-r),n))},
+()=>{const c=R(2,9),a=c+R(3,15),b=c+R(3,15);return MQ(h(`n(A)=${a}, n(B)=${b}, n(A∩B)=${c} हो, तो n(A∪B) = ?`,`If n(A)=${a}, n(B)=${b}, n(A∩B)=${c}, then n(A∪B) = ?`),...num(a+b-c,2))},
+()=>{const a=R(1,5),k=R(2,5),m=R(2,4);return MQ(h(`बिंदुओं (1,${a}) और (${1+k},${a+m*k}) को मिलाने वाली रेखा की ढाल?`,`Slope of the line through (1,${a}) and (${1+k},${a+m*k})?`),...num(m,1))},
+()=>{const a=R(2,9);return MQ(`lim (x→${a}) (x² − ${a*a})/(x − ${a}) = ?`,...num(2*a,2))},
+()=>{const a=R(1,4);return MQ(h(`GP: पहला पद ${a}, सार्वानुपात 2 के पहले 5 पदों का योग?`,`Sum of first 5 terms of the GP with a = ${a}, r = 2?`),...num(31*a,a*2))},
+()=>{const n=R(4,9);return MQ(h(`(1 + x)^${n} के प्रसार के गुणांकों का योग?`,`Sum of coefficients in the expansion of (1 + x)^${n}?`),...num(2**n,n))},
+()=>{const p=pick(TRIG);return MQ(`${p[0]} = ?`,...opts(p[1],()=>pick(TRIG)[1]))}],
+12:[()=>{const a=R(1,5),n=R(2,4),c=R(1,3);return MQ(h(`f(x) = ${a}x^${n} हो, तो f′(${c}) = ?`,`If f(x) = ${a}x^${n}, then f′(${c}) = ?`),...num(a*n*c**(n-1),n))},
+()=>{const k=R(1,5);return MQ(`∫₀^${k} 2x dx = ?`,...num(k*k,k))},
+()=>{const k=R(1,4);return MQ(`∫₀^${k} 3x² dx = ?`,...num(k**3,k))},
+()=>{const a=R(1,9),b=R(1,9),c=R(1,9),d=R(1,9);return MQ(h(`सारणिक | ${a} ${b} ; ${c} ${d} | का मान?`,`Value of the determinant | ${a} ${b} ; ${c} ${d} |?`),...num(a*d-b*c,3))},
+()=>{const a=[R(1,5),R(1,5),R(1,5)],b=[R(1,5),R(1,5),R(1,5)];return MQ(h(`a = (${a}) और b = (${b}) का अदिश गुणनफल?`,`Dot product of a = (${a}) and b = (${b})?`),...num(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],3))},
+()=>{const p=pick(DER);return MQ(`${p[0]} = ?`,...opts(p[1],()=>pick(DER)[1]))},
+()=>{const a=R(3,6),b=R(2,5),c=R(1,2);return MQ(h(`P(A)=${a}/10, P(B)=${b}/10, P(A∩B)=${c}/10 हो, तो P(A∪B) = ?`,`If P(A)=${a}/10, P(B)=${b}/10, P(A∩B)=${c}/10, then P(A∪B) = ?`),...opts(`${a+b-c}/10`,()=>`${R(1,10)}/10`))}]};
+const others=(k,f,n=3)=>sh(IK.filter(x=>x!==k&&f(x)!==f(k))).slice(0,n);
+const first=s=>s.split(' (')[0].split(' /')[0];
+const GK=[()=>{const k=pick(IK.filter(x=>!['DL','CH'].includes(x))),f=x=>first(CP(x));return MQ(h(`${SN(k)} की राजधानी क्या है?`,`What is the capital of ${SN(k)}?`),first(CP(k)),sh([first(CP(k)),...others(k,f).map(f)]))},
+()=>{const k=pick(IK.filter(x=>!['DL','CH','PY'].includes(x))),f=x=>first(CP(x));return MQ(h(`“${f(k)}” किस राज्य/केंद्रशासित प्रदेश की राजधानी है?`,`${f(k)} is the capital of which state/UT?`),SN(k),sh([SN(k),...others(k,f).map(SN)]))},
+()=>{const k=pick(IK);return MQ(h(`${SN(k)} भारत के किस क्षेत्र में आता है?`,`${SN(k)} lies in which part of India?`),RG(k),sh([RG(k),...sh(RGK.map(x=>h(x,REG[x])).filter(x=>x!==RG(k))).slice(0,3)]))},
+()=>{const k=pick(IK.filter(x=>INFO[x][3].length<30)),f=x=>LGG(x);return MQ(h(`${SN(k)} की मुख्य भाषा/भाषाएँ?`,`Main language(s) of ${SN(k)}?`),f(k),sh([f(k),...others(k,f).map(f)]))},
+()=>{const k=pick(IK),f=x=>FM(x);return MQ(h(`${SN(k)} का गठन कब/कैसे हुआ?`,`When/how was ${SN(k)} formed?`),f(k),sh([f(k),...others(k,f).map(f)]))},
+()=>{const S=[['भारत का क्षेत्रफल में सबसे बड़ा राज्य?','Largest Indian state by area?','RJ'],['सबसे अधिक जनसंख्या वाला राज्य (2011)?','Most populous state (2011)?','UP'],['क्षेत्रफल में सबसे छोटा राज्य?','Smallest state by area?','GA'],['“सात बहनों” में से एक राज्य कौन-सा है?','Which of these is one of the “Seven Sisters”?','AS'],['भारत का सबसे दक्षिणी राज्य (मुख्य भूमि)?','Southernmost state on the mainland?','TN']].map(a=>a),w=pick(S),ak=w[2],ws=ak==='AS'?['UP','RJ','KL','MP']:['MH','KA','PB','GJ','WB'];return MQ(h(w[0],w[1]),SN(ak),sh([SN(ak),...sh(ws.filter(x=>x!==ak)).slice(0,3).map(SN)]))},
+()=>{const keys=CL[cls].filter(x=>L[x].p.length&&x!=='political');if(!keys.length)return GK[0]();const cnt={};keys.forEach(x=>L[x].p.forEach(p=>cnt[p[0]]=(cnt[p[0]]||0)+1));const pool=[];keys.forEach(x=>L[x].p.forEach(p=>{if(cnt[p[0]]===1)pool.push([p[0],x])}));const [nm,key]=pick(pool);return MQ(h(`“${nm}” किसका उदाहरण/केंद्र है?`,`${nm} is an example of:`),LN(key),sh([LN(key),...sh(keys.filter(x=>x!==key)).slice(0,3).map(LN)]))}];
+function clearMarks(){for(const k in gs)gs[k].classList.remove('ok','no','rev','sel');for(const i in marks)delete marks[i]}
+/* ===== extra questions (more variety) ===== */
+const POINTLAYERS=()=>Object.keys(L).filter(k=>L[k].p.length);
+GEN[8].push(()=>{const a=R(3,15),b=R(3,15);return MQ(h(`${a} सेमी × ${b} सेमी वाले आयत का क्षेत्रफल (सेमी²)?`,`Area (cm²) of a ${a} cm × ${b} cm rectangle?`),...num(a*b,a))},
+ ()=>{const a=R(2,9)*2,b=R(2,9)*3;const l=a*b/gcd(a,b);return MQ(h(`${a} और ${b} का LCM = ?`,`LCM of ${a} and ${b} = ?`),...num(l,a))});
+GEN[9].push(()=>{const k=R(1,6);return MQ(h(`समकोण त्रिभुज की भुजाएँ ${3*k} और ${4*k} हों, तो कर्ण?`,`Right triangle with sides ${3*k} and ${4*k}: hypotenuse?`),...num(5*k,1))},
+ ()=>{const a=R(2,9),b=R(2,9);return MQ(`(${a}x + ${b})² का x का गुणांक ?`.replace('का x का','में x का'),...num(2*a*b,a))});
+GEN[10].push(()=>{const r=R(1,4)*7,hh=R(2,9);return MQ(h(`r = ${r} सेमी, ऊँचाई ${hh} सेमी वाले बेलन का आयतन (π = 22/7)?`,`Volume of a cylinder with r = ${r} cm, h = ${hh} cm (π = 22/7)?`),...num(22*r*r*hh/7,r*10))},
+ ()=>MQ('sin²θ + cos²θ = ?',...opts(1,()=>pick([0,2,'sinθ','tanθ'])) ));
+GEN[11].push(()=>{const a=R(2,5),n=R(2,4);return MQ(`log₍${a}₎ ${a**n} = ?`,...num(n,1))},
+ ()=>{const n=R(5,12);return MQ(h(`पहली ${n} प्राकृत संख्याओं का योग?`,`Sum of the first ${n} natural numbers?`),...num(n*(n+1)/2,n))});
+GEN[12].push(()=>{const a=R(1,4),b=R(1,4);return MQ(h(`d/dx (${a}x² + ${b}x) x = 1 पर?`,`d/dx (${a}x² + ${b}x) at x = 1?`),...num(2*a+b,2))},
+ ()=>{const p=R(1,5),b=R(2,5);return MQ(h(`P(A)=${p}/10 हो, तो P(A का पूरक)?`,`If P(A) = ${p}/10, then P(not A) = ?`),...opts(`${10-p}/10`,()=>`${R(1,9)}/10`))});
+GK.push(()=>{const r=pick(RV);const f=RI[r[1]][2];return MQ(h(`कौन-सी नदी? ${f[0]}`,`Which river? ${f[1]}`),h(r[0],r[1]),sh([h(r[0],r[1]),...sh(RV.filter(x=>x!==r)).slice(0,3).map(x=>h(x[0],x[1]))]))},
+ ()=>{const r=pick(RV),km=RI[r[1]][0];return MQ(h(`${r[0]} नदी की लगभग लंबाई (किमी)?`,`Approximate length of the ${r[1]} (km)?`),...num(km,Math.round(km/7)))},
+ ()=>{const r=pick(RV);return MQ(h(`${r[0]} नदी किन राज्यों/क्षेत्र से बहती है?`,`Through which states/region does the ${r[1]} flow?`),h(...RI[r[1]][1]),sh([h(...RI[r[1]][1]),...sh(RV.filter(x=>x!==r)).slice(0,3).map(x=>h(...RI[x[1]][1]))].filter((v,i,a)=>a.indexOf(v)===i)))},
+ ()=>{const arr=[];POINTLAYERS().forEach(k=>L[k].p.forEach(p=>{const st=placeState(p);if(st)arr.push([p,st])}));const [p,st]=pick(arr);return MQ(h(`“${p[0]}” किस राज्य में स्थित है?`,`In which state is ${p[0]} located?`),SN(st),sh([SN(st),...sh(IK.filter(x=>x!==st)).slice(0,3).map(SN)]))},
+ ()=>{const S=[['राष्ट्रीय नदी कौन-सी है?','Which is India’s national river?',['गंगा','Ganga'],[['यमुना','Yamuna'],['गोदावरी','Godavari'],['नर्मदा','Narmada']]],['“बिहार का शोक” किसे कहते हैं?','Which river is the “Sorrow of Bihar”?',['कोसी','Kosi'],[['गंडक','Gandak'],['सोन','Son'],['घाघरा','Ghaghara']]],['“दक्षिण गंगा” किसे कहते हैं?','Which river is called “Dakshin Ganga”?',['गोदावरी','Godavari'],[['कृष्णा','Krishna'],['कावेरी','Kaveri'],['महानदी','Mahanadi']]],['भारत की सबसे ऊँची चोटी (कंचनजंगा) किस राज्य में है?','Kanchenjunga, India’s highest peak, is in:',['सिक्किम','Sikkim'],[['अरुणाचल प्रदेश','Arunachal Pradesh'],['उत्तराखंड','Uttarakhand'],['हिमाचल प्रदेश','Himachal Pradesh']]],['कर्क रेखा भारत के कितने राज्यों से गुज़रती है?','Through how many states does the Tropic of Cancer pass?',['8','8'],[['6','6'],['5','5'],['10','10']]],['सबसे लंबी तटरेखा वाला राज्य?','State with the longest coastline?',['गुजरात','Gujarat'],[['महाराष्ट्र','Maharashtra'],['तमिलनाडु','Tamil Nadu'],['केरल','Kerala']]],['सबसे अधिक वर्षा वाला स्थान मौसिनराम किस राज्य में है?','Mawsynram, the wettest place, is in:',['मेघालय','Meghalaya'],[['असम','Assam'],['सिक्किम','Sikkim'],['मिज़ोरम','Mizoram']]],['थार मरुस्थल किस राज्य में फैला है?','The Thar desert mainly lies in:',['राजस्थान','Rajasthan'],[['गुजरात','Gujarat'],['हरियाणा','Haryana'],['पंजाब','Punjab']]],['विश्व का सबसे बड़ा डेल्टा (सुंदरबन) किस नदी का है?','The Sundarbans delta is formed by:',['गंगा-ब्रह्मपुत्र','Ganga–Brahmaputra'],[['गोदावरी-कृष्णा','Godavari–Krishna'],['महानदी','Mahanadi'],['सिंधु','Indus']]],['चिल्का झील किस राज्य में है?','Chilika lake is in:',['ओडिशा','Odisha'],[['आंध्र प्रदेश','Andhra Pradesh'],['केरल','Kerala'],['पश्चिम बंगाल','West Bengal']]],['पश्चिमी घाट का दूसरा नाम?','Another name of the Western Ghats?',['सह्याद्रि','Sahyadri'],[['अरावली','Aravalli'],['विंध्य','Vindhya'],['सतपुड़ा','Satpura']]],['भारत में कितने राज्य हैं?','How many states does India have?',['28','28'],[['29','29'],['27','27'],['30','30']]]];const w=pick(S);return MQ(h(w[0],w[1]),h(...w[2]),sh([h(...w[2]),...w[3].map(x=>h(...x))]))});
+/* ===== sound, pop, confetti ===== */
+let AC=null,muted=false,streak=0,miss=[];
+function snd(t){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const T=AC.currentTime;
+ const seq={ok:[[660,0,.12],[880,.1,.2]],no:[[220,0,.16],[170,.14,.22]],good:[[523,0,.14],[659,.14,.14],[784,.28,.32]],win:[[523,0,.14],[659,.14,.14],[784,.28,.14],[1047,.42,.3],[784,.7,.12],[1047,.82,.14],[1319,.96,.6]]}[t];
+ seq.forEach(([f,s,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=t==='no'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,T+s);g.gain.exponentialRampToValueAtTime(t==='no'?.12:.28,T+s+.02);g.gain.exponentialRampToValueAtTime(.0001,T+s+d);o.connect(g);g.connect(AC.destination);o.start(T+s);o.stop(T+s+d+.05)})}catch(e){}}
+function pop(msg){const d=document.createElement('div');d.className='pop';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),1150)}
+function confetti(n){const E=['🎉','⭐','✨','🎊','🏆','🌟','🇮🇳'],rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)n=Math.min(n,14);
+ for(let i=0;i<n;i++){const s=document.createElement('span');s.className='cf';s.textContent=pick(E);s.style.left=R(0,100)+'vw';s.style.fontSize=R(16,34)+'px';s.style.animationDuration=(R(18,38)/10)+'s';s.style.animationDelay=(R(0,10)/10)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4800)}}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',4200)}
+/* ===== decks ===== */
+let dk='states',lmode='id',deck=[],idx=0;
+function decksFor(){const o=[{g:h('राज्य और केंद्रशासित प्रदेश','States & UTs'),id:'states',n:h('सारे 28 राज्य','All 28 states')},{g:h('राज्य और केंद्रशासित प्रदेश','States & UTs'),id:'uts',n:h('सारे केंद्रशासित प्रदेश (8)','All 8 Union Territories')}];
+ RGK.forEach(r=>o.push({g:h('क्षेत्र के अनुसार','By region'),id:'reg:'+r,n:h(r+' भारत के राज्य/केंद्रशासित प्रदेश',REG[r]+' India')}));
+ if([9,10,12].includes(cls))o.push({g:h('नदियाँ','Rivers'),id:'rivers',n:h('सभी नदियाँ पहचानो','Find all rivers')});
+ if(cls===10)POINTLAYERS().forEach(k=>o.push({g:h('कक्षा 10: परतें','Class 10: layers'),id:'L:'+k,n:LN(k)+' ('+L[k].p.length+')'}));
+ return o}
+function buildDeck(){let it=[];
+ if(dk==='states')it=IK.filter(k=>!UTS.includes(k)).map(k=>({kind:'state',k}));
+ else if(dk==='uts')it=UTS.map(k=>({kind:'state',k}));
+ else if(dk.startsWith('reg:')){const r=dk.slice(4);it=IK.filter(k=>INFO[k][5]===r).map(k=>({kind:'state',k}))}
+ else if(dk==='rivers')it=RV.map((r,i)=>({kind:'river',i}));
+ else if(dk.startsWith('L:')){const key=dk.slice(2);it=L[key].p.map(p=>({kind:lmode==='id'?'id':'place',key,p}))}
+ return sh(it)}
+const fb=m=>$('fb').textContent=m;
+function label(o){return o.kind==='state'?SN(o.k):o.kind==='river'?h(RV[o.i][0],RV[o.i][1]):o.p?o.p[0]:''}
+function idOpts(o){const names=L[o.key].p.map(p=>p[0]);const all=[];POINTLAYERS().forEach(k=>L[k].p.forEach(p=>all.push(p[0])));const s=new Set([o.p[0]]);sh(names).forEach(n=>{if(s.size<4)s.add(n)});sh(all).forEach(n=>{if(s.size<4)s.add(n)});return sh([...s])}
+function startDeck(){moved=false;streak=0;miss=[];idx=0;score=0;tot=0;
+ if(sec==='quiz'&&sub==='gk')deck=Array.from({length:10},()=>({kind:'mcq'}));
+ else{if(!decksFor().some(d=>d.id===dk))dk='states';deck=buildDeck()}
+ showQ()}
+function upd(){$('qs').textContent=h(`प्रश्न ${Math.min(idx+1,deck.length)} / ${deck.length} · ✔ ${score}`,`Question ${Math.min(idx+1,deck.length)} / ${deck.length} · ✔ ${score}`);$('qn').textContent=(streak>=2?'🔥'+streak+' ':'')+h('कक्षा ','Class ')+cls;$('pgb').style.width=(idx/deck.length*100)+'%'}
+function showQ(){done=false;clearMarks();fb('');$('qo').innerHTML='';$('nx').style.display='none';$('modal').style.display='none';
+ const it=deck[idx];
+ if(it.kind==='mcq'){q=(Math.random()<.5?pick(GEN[cls]):pick(GK))();q.kind='mcq'}
+ else{q=it;q.res=null;q.click=null;
+  if(q.kind==='state')q.txt=h(`नक्शे पर ${SN(q.k)} को टैप करें`,`Tap ${SN(q.k)} on the map`);
+  else if(q.kind==='river')q.txt=h(`${RV[q.i][0]} नदी पर टैप करें (नदी की रेखा पर)`,`Tap the river ${RV[q.i][1]} (on the line)`);
+  else if(q.kind==='place')q.txt=h(`${q.p[0]} कहाँ है? सही लाल बिंदु पर टैप करें`,`Where is ${q.p[0]}? Tap the correct red dot`);
+  else{q.txt=h('नक्शे पर लाल निशान वाली जगह कौन-सी है?','Which place is marked in red on the map?');q.ans=q.p[0];q.opts=idOpts(q)}}
+ $('qq').textContent=q.txt;
+ if(q.opts)q.opts.forEach(o=>{const b=document.createElement('button');b.className='op';b.textContent=o;b.onclick=()=>{if(done)return;const ok=o===q.ans;b.classList.add(ok?'ok':'no');if(!ok)[...$('qo').children].find(x=>x.textContent===q.ans).classList.add('ok');finish(ok,h('सही उत्तर: ','Correct answer: ')+q.ans)};$('qo').appendChild(b)});
+ $('nx').textContent=idx+1>=deck.length?h('नतीजा देखें 🏁','See result 🏁'):h('अगला प्रश्न →','Next →');
+ if(q.kind==='mcq')$('side').style.display='none';else HINT();
+ upd();draw()}
+function finish(ok,msg){if(done)return;done=true;tot++;q.res=ok?'ok':'no';
+ if(ok){score++;streak++;snd('ok');pop(streak>=3?'🔥 '+streak+h(' लगातार!',' in a row!'):h('⭐ सही!','⭐ Correct!'))}else{streak=0;snd('no');miss.push(label(q))}
+ fb(ok?h('✔ बिल्कुल सही!','✔ Correct!'):h('✘ ग़लत। ','✘ Wrong. ')+(msg||''));upd();$('nx').style.display='';draw()}
+function results(){const n=deck.length,pc=score/n,perfect=score===n;
+ const T=perfect?['🏆',h('शानदार! सब सही!','Perfect score!'),h('आप तो मानचित्र के उस्ताद हैं! 🇮🇳','You are a true map master! 🇮🇳')]:pc>=.8?['🥇',h('बहुत बढ़िया!','Excellent!'),h('थोड़ी-सी और मेहनत से पूरे नंबर!','A little more practice for a perfect score!')]:pc>=.5?['🥈',h('अच्छा प्रयास!','Good effort!'),h('“लर्न मैप” में देखकर फिर से खेलिए।','Revise in “Learn Map” and play again.')]:['💪',h('कोशिश जारी रखिए!','Keep trying!'),h('हर बार पहले से बेहतर होंगे।','You will improve every time.')];
+ $('mj').textContent=T[0];$('mt1').textContent=T[1];$('ms').textContent=`${score} / ${n}`;$('mm').textContent=T[2]+(miss.length?'  '+h('दोहराएँ: ','Revise: ')+miss.join(', '):'');
+ $('modal').style.display='flex';snd(perfect?'win':pc>=.5?'good':'no');if(perfect)confetti(70);else if(pc>=.8)confetti(26);else if(pc>=.5)confetti(10)}
+$('nx').onclick=()=>{if(!done)return;if(idx+1>=deck.length)results();else{idx++;showQ()}};
+$('again').onclick=startDeck;
+$('other').onclick=()=>{$('modal').style.display='none';if(sub==='map'){const ds=decksFor(),i=ds.findIndex(d=>d.id===dk);dk=ds[(i+1)%ds.length].id;apply()}else startDeck()};
+$('mu').onclick=()=>{muted=!muted;$('mu').textContent=muted?'🔕':'🔔';if(!muted)snd('ok')};
+$('rs').onclick=startDeck;
+document.querySelectorAll('#mt button').forEach(b=>b.onclick=()=>{lmode=b.dataset.m;startDeck();apply2()});
+function judge(info){if(done||!q||q.kind==='mcq'||q.kind==='id')return;let ok=false;const k=info.k;
+ if(q.kind==='state')ok=k===q.k;else if(q.kind==='river')ok=info.i===q.i;else if(q.kind==='place'){if(info.pk==null){toast(h('नक्शे पर दिख रहे लाल बिंदुओं में से किसी एक पर टैप करें','Tap one of the red dots on the map'));return}const cp=L[q.key].p[info.pk];ok=cp===q.p;info.pt={x:X(cp[1]),y:Y(cp[2])}}
+ if(q.kind==='river'){marks[q.i]=ok?'ok':'rev';if(!ok&&info.i!=null)marks[info.i]='no';detail('river',q.i)}
+ else if(q.kind==='place'){q.click=info.pt;detail('place',L[q.key].p.indexOf(q.p),Object.assign(L[q.key].p,{key:q.key}))}
+ else{if(k)gs[k].classList.add(ok?'ok':'no');if(!ok)gs[q.k].classList.add('rev');detail('state',q.k)}
+ finish(ok,q.kind==='state'&&k&&!ok?h(`आपने ${SN(k)} दबाया।`,`You tapped ${SN(k)}.`):'')}
+/* ===== clicks, zoom, pan ===== */
+const uc=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+svg.addEventListener('click',e=>{if(moved)return;const t=e.target,st=t.closest('.st'),hp=t.closest('.hp'),rh=t.closest('.rh'),dt=t.closest('[data-pi]'),pkEl=t.closest('.pk');
+ const quizRiver=sec==='quiz'&&q&&q.kind==='river';
+ const info={pk:pkEl?+pkEl.dataset.pk:null,k:quizRiver?null:hp?hp.dataset.k:st?st.dataset.k:null,i:rh?+rh.dataset.i:null,pt:uc(e)};
+ if(quizRiver&&!rh){if(!done)toast(h('नदी की रेखा पर ठीक से टैप करें (ज़ूम करके)','Tap exactly on the river line (zoom in)'));return}
+ if(sec==='learn'){if(rh)detail('river',info.i);else if(dt){const arr=L[cur].p;detail('place',+dt.dataset.pi,Object.assign(arr,{key:cur}))}else if(info.k){selMark(info.k);detail('state',info.k)}}
+ else if(sub==='map')judge(info)});
+const zoom=f=>{const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.w=Math.max(500,Math.min(V0.w,vb.w*f));vb.h=vb.w*V0.h/V0.w;vb.x=Math.max(V0.x-200,Math.min(V0.x+V0.w+200-vb.w,cx-vb.w/2));vb.y=Math.max(V0.y-200,Math.min(V0.y+V0.h+200-vb.h,cy-vb.h/2));setVB()};
+$('zi').onclick=()=>zoom(.7);$('zo').onclick=()=>zoom(1/.7);$('zr').onclick=()=>{vb={...V0};setVB()};
+svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.85:1/.85)},{passive:false});
+let dr=null;svg.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false});
+addEventListener('pointerup',()=>{dr=null;setTimeout(()=>moved=false,0)});
+svg.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>8)moved=true;if(!moved)return;const s=px();vb.x=dr.vx-dx*s;vb.y=dr.vy-dy*s;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)});
+addEventListener('resize',draw);
+/* ===== voice ===== */
+const norm=s=>String(s).toLowerCase().replace(/[.,!?।()]/g,' ').replace(/\s+/g,' ').trim();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
+function speakQ(){if(!window.speechSynthesis){toast(h('इस ब्राउज़र में आवाज़ पढ़ने की सुविधा नहीं है।','Text-to-speech is not supported in this browser.'));return}
+ const txt=q?q.txt+(q.opts?'. '+q.opts.join(', '):''):$('ttl').textContent;const lang=h('hi-IN','en-IN'),u=new SpeechSynthesisUtterance(txt);u.lang=lang;
+ const v=VOICES.find(x=>x.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||VOICES.find(x=>x.lang.toLowerCase().startsWith(lang.slice(0,2)));if(v)u.voice=v;else if(lg==='hi'&&VOICES.length)toast(h('हिंदी आवाज़ इस डिवाइस में नहीं मिली; सेटिंग में Hindi TTS जोड़ें।','No Hindi voice found on this device.'));
+ u.onerror=e=>toast(h('आवाज़ चलाने में दिक्कत: ','Speech error: ')+(e.error||''));
+ speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),60)}
+function spoken(raw){const s=norm(raw);$('hear').textContent='🎤 '+raw;
+ const has=names=>names.some(n=>{n=norm(n);return n&&(s.includes(n)||(n.includes(s)&&s.length>2))});
+ const stateHit=()=>IK.find(k=>has([ST[k][0],ST[k][1]])),riverHit=()=>RV.findIndex(r=>has([r[0],r[1]]));
+ if(sec==='learn'){const k=stateHit(),i=riverHit();if(i>=0)detail('river',i);else if(k){selMark(k);detail('state',k)}else $('hear').textContent+=h(' — नहीं मिला',' — not found');return}
+ if(!q||done)return;
+ if(q.opts){const b=[...$('qo').children].find(x=>has([x.textContent]));if(b)b.click();else $('hear').textContent+=h(' — विकल्प से मेल नहीं खाया, फिर बोलें',' — no option matched, try again');return}
+ let info=null;
+ if(q.kind==='river'&&has([RV[q.i][0],RV[q.i][1]]))info={i:q.i};
+ else if(q.kind==='state'&&has([ST[q.k][0],ST[q.k][1]]))info={k:q.k};
+ else if(q.kind==='place'&&has([q.p[0]]))info={pt:{x:X(q.p[1]),y:Y(q.p[2])}};
+ if(info)judge(info);else $('hear').textContent+=h(' — मेल नहीं खाया, फिर कोशिश करें',' — not matched, try again')}
+$('mic').onclick=()=>{if(!SR){toast(h('इस ब्राउज़र में माइक (बोलकर जवाब) उपलब्ध नहीं। Chrome (Android/PC) में खोलें।','Voice input is not supported here. Open in Chrome (Android/PC).'));return}
+ let r;try{r=new SR()}catch(e){toast(String(e));return}
+ r.lang=h('hi-IN','en-IN');r.interimResults=false;r.maxAlternatives=3;$('mic').classList.add('on');$('hear').textContent=h('सुन रहा हूँ… बोलिए','Listening… speak now');
+ r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);spoken(alts.find(a=>true));};
+ r.onerror=e=>{$('mic').classList.remove('on');const m={'not-allowed':h('माइक की अनुमति बंद है। पेज को ब्राउज़र के नए टैब में खोलें और 🔒 से माइक की अनुमति दें।','Mic permission is blocked. Open the page in its own browser tab and allow the microphone.'),'service-not-allowed':h('इस जगह माइक नहीं चल सकता — पेज को सीधे Chrome में खोलें।','Mic is blocked here — open the page directly in Chrome.'),'no-speech':h('कुछ सुनाई नहीं दिया, फिर बोलिए।','Heard nothing, try again.'),'audio-capture':h('माइक डिवाइस नहीं मिला।','No microphone found.'),'network':h('माइक के लिए इंटरनेट चाहिए।','Internet is needed for voice input.')};toast(m[e.error]||('Mic error: '+e.error))};
+ r.onend=()=>$('mic').classList.remove('on');try{r.start()}catch(_){toast(h('माइक शुरू नहीं हो पाया, फिर दबाइए।','Could not start the mic, tap again.'))}};
+$('spk').onclick=speakQ;
+/* ===== UI wiring ===== */
+const CL={8:['political'],9:['political','soil','rivers'],10:['political','coal','iore','steel','cotton','thermal','nuclear','dams','oil','ports','air','soft','move','cong'],11:['political'],12:['political','coal','iore','steel','thermal','nuclear','oil','ports','air','soft']};
+function tab(box,cb){const b=document.createElement('button');b.className='tb';b.onclick=cb;box.appendChild(b);return b}
+const secB=[['learn',['लर्न मैप (अध्ययन)','Learn Map']],['quiz',['मैप क्विज़','Map Quiz']]].map(([v,n])=>{const b=tab($('sec'),()=>{sec=v;apply()});b.dataset.v=v;b.n=n;return b});
+const clsB=[8,9,10,11,12].map(c=>{const b=tab($('cls'),()=>{cls=c;if(!CL[c].includes(cur))cur='political';apply()});b.dataset.v=c;return b});
+const subB=[['map',['🗺️ मैप-आधारित सवाल','🗺️ Map-tap questions']],['gk',['🧠 सामान्य ज्ञान और गणित','🧠 GK & Maths']]].map(([v,n])=>{const b=tab($('subt'),()=>{sub=v;apply()});b.dataset.v=v;b.n=n;return b});
+$('layer').onchange=e=>{if(sec==='learn'){cur=e.target.value;apply()}else{dk=e.target.value;startDeck();apply2()}};
+document.querySelectorAll('.lb').forEach(b=>b.onclick=()=>{lg=b.dataset.l;document.documentElement.lang=lg;apply()});
+function apply2(){const learn=sec==='learn',mq=sec==='quiz'&&sub==='map';$('mt').style.display=mq&&dk.startsWith('L:')?'inline-flex':'none';document.querySelectorAll('#mt button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===lmode);b.textContent=b.dataset.m==='id'?h('🔴 पहचानो','🔴 Identify'):h('👆 टैप करो','👆 Tap it')})}
+function apply(){const learn=sec==='learn',gk=sec==='quiz'&&sub==='gk',mq=sec==='quiz'&&sub==='map';
+ document.querySelectorAll('.lb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lg));
+ secB.forEach(b=>{b.textContent=h(...b.n);b.setAttribute('aria-pressed',b.dataset.v===sec)});
+ clsB.forEach(b=>{b.textContent=h('कक्षा ','Class ')+b.dataset.v;b.setAttribute('aria-pressed',+b.dataset.v===cls)});
+ subB.forEach(b=>{b.textContent=h(...b.n);b.setAttribute('aria-pressed',b.dataset.v===sub)});
+ $('subt').style.display=learn?'none':'';$('qcard').style.display=learn?'none':'block';$('stg').style.display=gk?'none':'';$('layerbox').style.display='';$('layer').style.display=$('lyl').style.display=gk?'none':'';$('rs').style.display=learn?'none':'';
+ if(learn)$('layer').innerHTML=CL[cls].map(k=>`<option value="${k}"${k===cur?' selected':''}>${LN(k)}</option>`).join('');
+ else if(mq){if(!decksFor().some(d=>d.id===dk))dk='states';let g='',o='';decksFor().forEach(d=>{if(d.g!==g){if(g)o+='</optgroup>';o+=`<optgroup label="${d.g}">`;g=d.g}o+=`<option value="${d.id}"${d.id===dk?' selected':''}>${d.n}</option>`});$('layer').innerHTML=o+'</optgroup>'}
+ $('lyl').textContent=h(learn?'परत चुनिए:':'क्विज़ चुनिए:',learn?'Layer:':'Choose quiz:');
+ $('h1t').textContent=h('भारत का मानचित्र','Map of India');$('sbt').textContent=h('उँगली से खिसकाएँ · + / − से ज़ूम · 🎤 बोलकर उत्तर दें · 🔊 सवाल सुनें','Drag to pan · + / − to zoom · 🎤 speak your answer · 🔊 listen to the question');
+ $('ttl').textContent=learn?LN(cur):(gk?h('सामान्य ज्ञान और गणित · 10 प्रश्न','GK & Maths · 10 questions'):h('नक्शे पर टैप करें','Tap on the map'));
+ $('info').textContent=learn?h('नाम, नदी या स्थान पर टैप करें — विवरण पास के पैनल में','Tap a name, river or place — details appear in the panel'):'';
+ $('note').textContent=learn&&NOTE[cur]?NOTE[cur]:'';$('again').textContent=h('🔁 फिर से खेलें','🔁 Play again');$('other').textContent=h('➡️ दूसरा क्विज़','➡️ Another quiz');
+ for(const k in gs){gs[k].classList.remove('sel');gs[k].children[1].style.fill=cur==='soil'&&learn?SOIL[SM[k]][1]:''}
+ $('lg').style.display=cur==='soil'&&learn?'flex':'none';$('lg').innerHTML=Object.values(SOIL).map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('');
+ $('stg').classList.toggle('dim',learn&&cur!=='political'&&cur!=='soil'&&cur!=='rivers');
+ apply2();
+ if(learn){q=null;$('pgb').style.width='0';HINT();draw()}else startDeck()}
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{if(!deck.length)apply()});
+apply();
+
+
+const QT={hi:["“भारत विविधता में एकता की भूमि है।” 🇮🇳", "क्या आप जानते हैं? भारत में 28 राज्य और 8 केंद्रशासित प्रदेश हैं।", "क्या आप जानते हैं? गंगा भारत की राष्ट्रीय नदी है।", "क्या आप जानते हैं? कर्क रेखा भारत के 8 राज्यों से गुज़रती है।", "“नक्शा पढ़ना आ गया, तो दुनिया पढ़ना आ गया।”", "क्या आप जानते हैं? मौसिनराम (मेघालय) दुनिया के सबसे ज़्यादा बारिश वाले स्थानों में है।"],en:["“India is the land of unity in diversity.” 🇮🇳", "Did you know? India has 28 states and 8 Union Territories.", "Did you know? The Ganga is India’s national river.", "Did you know? The Tropic of Cancer passes through 8 Indian states.", "“Learn to read a map and you can read the world.”", "Did you know? Mawsynram (Meghalaya) is among the wettest places on Earth."]};let qi=0;
+function qtShow(){const e=$('qt');if(!e)return;e.textContent=QT[lg][qi%QT[lg].length]}
+setInterval(()=>{const e=$('qt');if(!e)return;e.style.opacity=0;setTimeout(()=>{qi++;qtShow();e.style.opacity=1},500)},6000);
+const _ap=apply;apply=function(){_ap();qtShow()};qtShow();
+</script>
+</body>
+</html>
