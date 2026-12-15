@@ -1,0 +1,30 @@
+{
+ "name": "भारत का मानचित्र · India Map Atlas",
+ "short_name": "भारत मानचित्र",
+ "description": "भारत के नक्शे पर राज्य, नदियाँ और संसाधन सीखें व क्विज़ खेलें",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#14110a",
+ "theme_color": "#14110a",
+ "lang": "hi",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
